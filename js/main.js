@@ -734,20 +734,40 @@ document.addEventListener("DOMContentLoaded", function () {
   const projGridCards = Array.from(document.querySelectorAll("#projects-page-grid .project-page-card"));
   if (projFilterBtns.length && projGridCards.length) {
     projFilterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
         const filter = (btn.getAttribute("data-proj-filter") || "all").toLowerCase();
         projFilterBtns.forEach((b) => {
           const active = b === btn;
-          b.className = "proj-filter-btn px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold transition-all cursor-pointer " +
-            (active ? "is-active bg-[#0058FF] text-white shadow-[0_6px_20px_rgba(0,88,255,0.35)]" : "bg-white/[0.06] text-white/75 border border-white/15 hover:bg-white/[0.12] hover:text-white");
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
         });
+
+        const shownCards = [];
         projGridCards.forEach((card) => {
+          if (window.gsap) window.gsap.killTweensOf(card);
           const cats = (card.getAttribute("data-proj-cats") || "").toLowerCase().split(/\s+/);
-          const show = filter === "all" || cats.includes(filter);
-          card.style.display = show ? "flex" : "none";
-          if (show) { card.style.opacity = "1"; card.style.transform = ""; }
+          const show = filter === "all" ||
+            cats.includes(filter) ||
+            (filter === "branding" && cats.includes("creative"));
+          if (show) {
+            card.style.display = "flex";
+            card.style.opacity = "1";
+            card.style.visibility = "visible";
+            card.style.transform = "";
+            shownCards.push(card);
+          } else {
+            card.style.display = "none";
+          }
         });
-        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+
+        if (window.gsap && shownCards.length) {
+          window.gsap.fromTo(
+            shownCards,
+            { y: 12, opacity: 0.25 },
+            { y: 0, opacity: 1, duration: 0.25, stagger: 0.025, ease: "power2.out", clearProps: "all" }
+          );
+        }
       });
     });
   }
@@ -1456,12 +1476,10 @@ document.addEventListener("DOMContentLoaded", function () {
       "#services .service-accordion-item",
       "#industries article",
       "#faq .faq-item",
-      "#projects-page-grid .project-page-card",
       "#team article",
       "#why-choose .grid > div",
       "#process .grid > div",
-      "#technologies .grid > div",
-      "#reviews-grid .review-card"
+      "#technologies .grid > div"
     ];
 
     batchSelectors.forEach((sel) => {

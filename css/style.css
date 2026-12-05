@@ -2119,3 +2119,48 @@ body {
 .bk-pill-btn {
   justify-content: flex-start !important;
 }
+
+/* === HEADER HAIRLINE BORDER, WHY ARROWS, QUOTE CARD & PROJECTS WHITE TABS === */
+#main-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+#main-header.is-scrolled {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+#main-header.menu-open {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+#why-prev-btn:disabled,
+#why-next-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+#quote-wizard-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#quote-wizard-card .qw-opt-btn,
+#quote-wizard-card .qw-single-btn {
+  min-width: 0;
+  white-space: normal;
+  word-break: break-word;
+}
+#proj-filter-bar .proj-filter-btn {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: none !important;
+  transition: all 0.25s ease !important;
+}
+#proj-filter-bar .proj-filter-btn:hover {
+  background-color: #e2e8f0 !important;
+  color: #0b0c0d !important;
+}
+#proj-filter-bar .proj-filter-btn.is-active {
+  background-color: #0058FF !important;
+  color: #ffffff !important;
+  border-color: #0058FF !important;
+  box-shadow: 0 8px 22px rgba(0, 88, 255, 0.28) !important;
+}
