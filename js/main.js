@@ -1421,7 +1421,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // --------------------------------------------------------------------------
-  // 16. MODERN GSAP 3 + SCROLLTRIGGER SITE-WIDE CHOREOGRAPHY
+  // 16. MODERN GSAP 3 + SCROLLTRIGGER & MOTION CHOREOGRAPHY (HOME + INNER PAGES)
   // --------------------------------------------------------------------------
   (function initGSAPScrollEngine() {
     if (typeof window.gsap === "undefined") return;
@@ -1429,37 +1429,120 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prefersReduced) return;
 
     const gsap = window.gsap;
-    if (typeof window.ScrollTrigger !== "undefined") {
+    const hasST = typeof window.ScrollTrigger !== "undefined";
+    if (hasST) {
       gsap.registerPlugin(window.ScrollTrigger);
     }
 
-    // Hero initial entrance animation (plays above the fold on load cleanly)
+    // 16a. Fixed Top Cobalt Scroll Progress Ribbon (home + every inner page)
+    if (hasST && !document.getElementById("gsap-scroll-bar")) {
+      const bar = document.createElement("div");
+      bar.id = "gsap-scroll-bar";
+      bar.setAttribute("aria-hidden", "true");
+      bar.style.cssText = "position:fixed;top:0;left:0;right:0;height:2.5px;z-index:9999;pointer-events:none;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#0058FF 0%,#38bdf8 100%);box-shadow:0 0 12px rgba(0,88,255,0.65);";
+      document.body.appendChild(bar);
+      gsap.to(bar, {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.12
+        }
+      });
+    }
+
+    // 16b. Staggered Above-The-Fold Hero Choreography
     const heroSec = document.querySelector("main > section:first-of-type");
     if (heroSec) {
-      const heroTargets = heroSec.querySelectorAll("nav[aria-label='Breadcrumb'], h1, h1 + p, .hero-cta-wrap, .header-cta-btn");
-      if (heroTargets.length) {
-        gsap.from(heroTargets, {
-          y: 22,
+      const heroGlow = heroSec.querySelector("div[aria-hidden='true'][style*='radial-gradient']");
+      if (heroGlow) {
+        gsap.to(heroGlow, {
+          scale: 1.07,
+          opacity: 0.85,
+          duration: 4.5,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut"
+        });
+      }
+
+      const heroSeq = heroSec.querySelectorAll("nav[aria-label='Breadcrumb'], p.text-xs, p.uppercase, h1, h1 + p, h1 ~ div, .header-cta-btn");
+      if (heroSeq.length) {
+        gsap.from(heroSeq, {
+          y: 34,
           opacity: 0,
-          duration: 0.72,
-          stagger: 0.08,
+          duration: 0.85,
+          stagger: 0.09,
           ease: "power3.out",
           clearProps: "transform,opacity"
         });
       }
     }
 
-    if (typeof window.ScrollTrigger === "undefined") return;
+    // Tactile micro-lift on buttons & carousel arrows
+    document.querySelectorAll(".bk-pill-btn, .why-nav-btn, .insights-prev, .insights-next").forEach((el) => {
+      el.addEventListener("mouseenter", () => gsap.to(el, { y: -2, duration: 0.2, ease: "power2.out" }));
+      el.addEventListener("mouseleave", () => gsap.to(el, { y: 0, duration: 0.25, ease: "power2.out", clearProps: "transform" }));
+    });
+
+    if (!hasST) return;
     const ScrollTrigger = window.ScrollTrigger;
 
-    // Section Headings & Dividers Scroll Reveal
-    const headings = gsap.utils.toArray("main section:not(:first-of-type) h2");
-    headings.forEach((h2) => {
+    // 16c. Homepage Hero Video Parallax Scrub
+    const heroVid = document.getElementById("hero-bg-video");
+    if (heroVid && heroSec) {
+      gsap.to(heroVid, {
+        scale: 1.09,
+        yPercent: 8,
+        ease: "none",
+        scrollTrigger: {
+          trigger: heroSec,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.8
+        }
+      });
+      const heroCopyBox = heroSec.querySelector(".site-full-grid-inner");
+      if (heroCopyBox) {
+        gsap.to(heroCopyBox, {
+          y: -48,
+          opacity: 0.35,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroSec,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6
+          }
+        });
+      }
+    }
+
+    // 16d. Hairline Divider Drawing Motion (left-to-right expand across sections)
+    gsap.utils.toArray("main section div.h-px").forEach((line) => {
+      gsap.from(line, {
+        scaleX: 0,
+        transformOrigin: "left center",
+        duration: 0.85,
+        ease: "power3.inOut",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: line,
+          start: "top 92%",
+          once: true
+        }
+      });
+    });
+
+    // 16e. Section Headings & Eyebrow Choreography
+    gsap.utils.toArray("main section:not(:first-of-type) h2").forEach((h2) => {
       gsap.from(h2, {
-        y: 26,
+        y: 34,
         opacity: 0,
-        duration: 0.65,
-        ease: "power2.out",
+        duration: 0.78,
+        ease: "power3.out",
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: h2,
@@ -1469,12 +1552,112 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
-    // Staggered Batch Reveals for Card Grids & Feature Blocks
+    // 16f. Responsive MatchMedia Directional Splits & Staggered Grid Motion
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 768px)", () => {
+      // Homepage Portfolio Cards: alternating depth lift without breaking CSS hover zoom on img
+      gsap.utils.toArray("#portfolio article").forEach((card, i) => {
+        const isEven = i % 2 === 1;
+        gsap.from(card, {
+          y: isEven ? 62 : 42,
+          x: isEven ? 24 : -24,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.82,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: card, start: "top 90%", once: true }
+        });
+      });
+
+      // Industries Rows (Homepage & Industries page): alternating horizontal slide
+      gsap.utils.toArray("#industries article, main section article[id]").forEach((row, i) => {
+        gsap.from(row, {
+          x: i % 2 === 0 ? -36 : 36,
+          y: 18,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: row, start: "top 90%", once: true }
+        });
+      });
+
+      // Services Page Sections: opposing media vs copy glide
+      gsap.utils.toArray("section#branding, section#web-dev, section#creative, section#marketing").forEach((sec, idx) => {
+        const cols = sec.querySelectorAll(".grid > div");
+        if (cols.length >= 2) {
+          gsap.from(cols[0], {
+            x: idx % 2 === 0 ? -42 : 42,
+            opacity: 0,
+            duration: 0.82,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: sec, start: "top 86%", once: true }
+          });
+          gsap.from(cols[1], {
+            x: idx % 2 === 0 ? 42 : -42,
+            opacity: 0,
+            duration: 0.82,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: sec, start: "top 86%", once: true }
+          });
+        }
+      });
+
+      // Opposing Split Columns: Home Contact, Contact Page, Start-a-Project, About Story & Hours
+      const splitGrids = [
+        "#home-contact .grid",
+        "section#story .grid",
+        "section#timeline .grid",
+        "main section:nth-of-type(2) .grid:has(#contact-page-form)",
+        "main section:nth-of-type(2) .grid:has(#quote-wizard-card)"
+      ];
+      splitGrids.forEach((sel) => {
+        const g = document.querySelector(sel);
+        if (!g) return;
+        const ch = Array.from(g.children);
+        if (ch.length >= 2) {
+          gsap.from(ch[0], {
+            x: -40,
+            opacity: 0,
+            duration: 0.82,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: g, start: "top 88%", once: true }
+          });
+          gsap.from(ch[1], {
+            x: 40,
+            opacity: 0,
+            duration: 0.82,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: g, start: "top 88%", once: true }
+          });
+        }
+      });
+    });
+
+    mm.add("(max-width: 767px)", () => {
+      // Safe clean vertical lifts on mobile viewports (guarantees 0px horizontal overflow)
+      gsap.utils.toArray("#portfolio article, #industries article, main section article[id], #home-contact .grid > div").forEach((el) => {
+        gsap.from(el, {
+          y: 30,
+          opacity: 0,
+          duration: 0.68,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: el, start: "top 92%", once: true }
+        });
+      });
+    });
+
+    // 16g. 3D-Perspective Staggered Card Batches & Why-Blackroc Icon Levitation
     const batchSelectors = [
-      "#portfolio article",
       "#why-blackroc .why-card",
       "#services .service-accordion-item",
-      "#industries article",
       "#faq .faq-item",
       "#team article",
       "#why-choose .grid > div",
@@ -1486,18 +1669,18 @@ document.addEventListener("DOMContentLoaded", function () {
       const els = gsap.utils.toArray(sel);
       if (!els.length) return;
       ScrollTrigger.batch(els, {
-        start: "top 91%",
+        start: "top 92%",
         once: true,
         onEnter: (batch) => {
           gsap.fromTo(
             batch,
-            { y: 28, scale: 0.985, opacity: 0 },
+            { y: 36, scale: 0.965, opacity: 0 },
             {
               y: 0,
               scale: 1,
               opacity: 1,
-              duration: 0.68,
-              stagger: 0.075,
+              duration: 0.72,
+              stagger: 0.08,
               ease: "power3.out",
               clearProps: "transform,opacity"
             }
@@ -1506,14 +1689,42 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
-    // Subtle Scroll Scrub Motion on Showcase Imagery (safe outside sticky wrappers)
-    const scrubMedia = gsap.utils.toArray("#cta-section img, #portfolio article img");
-    scrubMedia.forEach((img) => {
+    // Safe motion-only ScrollTrigger stagger on filterable grids (keeps opacity 1 so tab switches never trap cards hidden)
+    ["#projects-page-grid .project-page-card", "#reviews-grid .review-card"].forEach((sel) => {
+      const els = gsap.utils.toArray(sel);
+      if (!els.length) return;
+      ScrollTrigger.batch(els, {
+        start: "top 94%",
+        once: true,
+        onEnter: (batch) => {
+          gsap.fromTo(
+            batch,
+            { y: 26, scale: 0.98 },
+            { y: 0, scale: 1, duration: 0.6, stagger: 0.06, ease: "power3.out", clearProps: "transform" }
+          );
+        }
+      });
+    });
+
+    // Subtle floating idle motion on Why-Blackroc SVG icons
+    gsap.utils.toArray("#why-blackroc .why-card svg").forEach((svg, idx) => {
+      gsap.to(svg, {
+        y: -4,
+        duration: 2.4 + (idx % 3) * 0.4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+    });
+
+    // 16h. Parallax Scrub Motion on CTA Backdrop & Single-Post Hero Image
+    gsap.utils.toArray("#cta-section img, #post-hero-img").forEach((img) => {
       gsap.fromTo(
         img,
-        { scale: 1.05 },
+        { scale: 1.12, yPercent: -5 },
         {
-          scale: 1,
+          scale: 1.0,
+          yPercent: 5,
           ease: "none",
           scrollTrigger: {
             trigger: img,
