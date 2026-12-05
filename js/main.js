@@ -2,6 +2,16 @@
    BLACKROC AGENCY • INTERACTIVE BEHAVIOURS & NAVIGATION (js/main.js)
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", function () {
+
+  // Clean URL bar display over HTTP/HTTPS (never show .html)
+  if (window.location.protocol.startsWith("http") && window.history && typeof window.history.replaceState === "function") {
+    const p = window.location.pathname;
+    if (/\.html$/i.test(p)) {
+      const cleaned = p.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "");
+      window.history.replaceState(null, "", cleaned + window.location.search + window.location.hash);
+    }
+  }
+
   const header = document.getElementById("main-header");
   const navBar = document.getElementById("header-nav-bar");
 
@@ -161,10 +171,15 @@ document.addEventListener("DOMContentLoaded", function () {
   const hamburgerIcon = document.getElementById("hamburger-icon");
   const closeIcon = document.getElementById("close-icon");
 
-  function openMobileDrawer() {
+  function openMobileDrawer(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
     if (!mobileDrawer) return;
+    closeMegaMenus();
     mobileDrawer.classList.remove("hidden");
-    mobileDrawer.classList.add("is-open");
+    mobileDrawer.style.display = "flex";
+    requestAnimationFrame(() => {
+      mobileDrawer.classList.add("is-open");
+    });
     mobileDrawer.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     if (mobileBtn) mobileBtn.setAttribute("aria-expanded", "true");
@@ -183,7 +198,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (mobileBtn) {
-    mobileBtn.addEventListener("click", () => {
+    mobileBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       if (mobileDrawer && !mobileDrawer.classList.contains("is-open")) {
         openMobileDrawer();
       } else {
@@ -292,13 +309,29 @@ document.addEventListener("DOMContentLoaded", function () {
   // --------------------------------------------------------------------------
   // 6. WHY BLACKROC & INSIGHTS INTERACTIVE SLIDERS
   // --------------------------------------------------------------------------
-  const whyTrack = document.querySelector(".why-carousel-track");
-  const whyPrev = document.querySelector(".why-prev");
-  const whyNext = document.querySelector(".why-next");
+  const whyTrack = document.getElementById("why-carousel") || document.querySelector(".why-carousel-track");
+  const whyPrev = document.getElementById("why-prev-btn") || document.querySelector(".why-prev");
+  const whyNext = document.getElementById("why-next-btn") || document.querySelector(".why-next");
   if (whyTrack) {
-    const whyStep = () => Math.max(280, whyTrack.clientWidth * 0.78);
-    if (whyPrev) whyPrev.addEventListener("click", () => whyTrack.scrollBy({ left: -whyStep(), behavior: "smooth" }));
-    if (whyNext) whyNext.addEventListener("click", () => whyTrack.scrollBy({ left: whyStep(), behavior: "smooth" }));
+    const whyStep = () => {
+      const card = whyTrack.querySelector(".why-card");
+      return card ? card.getBoundingClientRect().width + 20 : Math.max(280, whyTrack.clientWidth * 0.78);
+    };
+    const syncWhyBtns = () => {
+      const maxScroll = Math.max(0, whyTrack.scrollWidth - whyTrack.clientWidth - 4);
+      if (whyPrev) whyPrev.disabled = whyTrack.scrollLeft <= 4;
+      if (whyNext) whyNext.disabled = whyTrack.scrollLeft >= maxScroll;
+    };
+    if (whyPrev) whyPrev.addEventListener("click", (e) => {
+      e.preventDefault();
+      whyTrack.scrollBy({ left: -whyStep(), behavior: "smooth" });
+    });
+    if (whyNext) whyNext.addEventListener("click", (e) => {
+      e.preventDefault();
+      whyTrack.scrollBy({ left: whyStep(), behavior: "smooth" });
+    });
+    whyTrack.addEventListener("scroll", syncWhyBtns, { passive: true });
+    syncWhyBtns();
   }
 
   const insTrack = document.getElementById("insights-track");
@@ -573,7 +606,8 @@ document.addEventListener("DOMContentLoaded", function () {
           (active || done ? "bg-[#0058FF] text-white border-[#0058FF]" : "bg-[#161925] text-white/60 border-white/20");
       });
       if (progressLine) {
-        progressLine.style.width = `${((qwStep - 1) / (panels.length - 1)) * 90}%`;
+        const pct = (qwStep - 1) / (panels.length - 1);
+        progressLine.style.width = pct <= 0 ? "0px" : `calc((100% - 2rem) * ${pct})`;
       }
       if (prevBtn) prevBtn.classList.toggle("invisible", qwStep === 1);
       if (nextBtn) nextBtn.classList.toggle("hidden", qwStep === panels.length);
@@ -693,26 +727,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const projFilterBtns = document.querySelectorAll(".proj-filter-btn");
-  const projGridCards = document.querySelectorAll(".project-page-card");
-  if (projFilterBtns.length && projGridCards.length) {
-    projFilterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const filter = btn.getAttribute("data-proj-filter") || "all";
-        projFilterBtns.forEach((b) => {
-          const active = b === btn;
-          b.className = "proj-filter-btn px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold transition-all cursor-pointer " +
-            (active ? "bg-[#0058FF] text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200");
-        });
-        projGridCards.forEach((card) => {
-          const cats = (card.getAttribute("data-proj-cats") || "").toLowerCase();
-          const show = filter === "all" || cats.split(/\s+/).includes(filter);
-          card.style.display = show ? "flex" : "none";
-        });
-      });
-    });
-  }
-
   // --------------------------------------------------------------------------
   // 15. LONG-FORM SEO INSIGHT ARTICLE READER (?id=1..10) & CONTACT PAGE FORM
   // --------------------------------------------------------------------------
@@ -820,8 +834,8 @@ document.addEventListener("DOMContentLoaded", function () {
           <p class="text-xs font-bold text-[#0058FF] mb-1.5">Bottom line for UK businesses</p>
           <p class="text-[15.5px] text-white/85 leading-relaxed mb-4">${cfg.conclusion}</p>
           <div class="flex flex-wrap gap-3">
-            <a href="start-a-project.html" class="inline-flex items-center px-5 py-2.5 rounded-full bg-[#0058FF] text-white text-[13px] font-bold hover:bg-blue-600 transition-colors">Request a tailored quote →</a>
-            <a href="contact.html" class="inline-flex items-center px-5 py-2.5 rounded-full bg-white/10 border border-white/15 text-white text-[13px] font-semibold hover:bg-white/20 transition-colors">Speak to our Preston studio</a>
+            <a href="start-a-project" class="inline-flex items-center px-5 py-2.5 rounded-full bg-[#0058FF] text-white text-[13px] font-bold hover:bg-blue-600 transition-colors">Request a tailored quote →</a>
+            <a href="contact" class="inline-flex items-center px-5 py-2.5 rounded-full bg-white/10 border border-white/15 text-white text-[13px] font-semibold hover:bg-white/20 transition-colors">Speak to our Preston studio</a>
           </div>
         </div>
       `;
@@ -1357,8 +1371,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const nextIdx = idParam === 10 ? 1 : idParam + 1;
     const pLink = document.getElementById("post-prev-link");
     const nLink = document.getElementById("post-next-link");
-    if (pLink) pLink.href = `post.html?id=${prevIdx}`;
-    if (nLink) nLink.href = `post.html?id=${nextIdx}`;
+    if (pLink) pLink.href = `post?id=${prevIdx}`;
+    if (nLink) nLink.href = `post?id=${nextIdx}`;
   }
 
 });

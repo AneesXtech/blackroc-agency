@@ -825,9 +825,7 @@ html, body, h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, select {
   display: block;
 }
 #portfolio .case-study-glass-overlay,
-#portfolio a.group .case-study-glass-overlay,
-.case-study-card .case-study-glass-overlay,
-a.group .case-study-glass-overlay {
+#portfolio a.group .case-study-glass-overlay {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
@@ -837,9 +835,7 @@ a.group .case-study-glass-overlay {
               transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 #portfolio .case-study-card:hover .case-study-glass-overlay,
-#portfolio a.group:hover .case-study-glass-overlay,
-.case-study-card:hover .case-study-glass-overlay,
-a.group:hover .case-study-glass-overlay {
+#portfolio a.group:hover .case-study-glass-overlay {
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
@@ -1941,4 +1937,32 @@ html, body {
 /* === BUTTON BUBBLE ALIGNMENT LOCK === */
 .bk-pill-btn {
   justify-content: flex-start !important;
+}
+
+/* === ROUND 2: HEADER HAIRLINE BORDER, WHY ARROWS & QUOTE WIZARD CONTAINMENT === */
+#main-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+#main-header.is-scrolled {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+#main-header.menu-open {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+#why-prev-btn:disabled,
+#why-next-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+#quote-wizard-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#quote-wizard-card .qw-opt-btn,
+#quote-wizard-card .qw-single-btn {
+  min-width: 0;
+  white-space: normal;
+  word-break: break-word;
 }
