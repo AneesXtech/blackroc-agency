@@ -236,7 +236,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const heroVideo = document.getElementById("hero-bg-video");
   if (heroVideo && typeof heroVideo.play === "function") {
     heroVideo.muted = true;
-    heroVideo.play().catch(() => {});
+    heroVideo.play().catch(() => { });
   }
 
   // --------------------------------------------------------------------------
