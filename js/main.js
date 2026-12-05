@@ -722,7 +722,32 @@ document.addEventListener("DOMContentLoaded", function () {
             (filter === "Website" && (srv.includes("web") || srv.includes("commerce") || srv.includes("development"))) ||
             (filter === "Brand" && (srv.includes("brand") || srv.includes("design") || srv.includes("social") || srv.includes("graphic")));
           card.style.display = show ? "flex" : "none";
+          if (show) { card.style.opacity = "1"; card.style.transform = ""; }
         });
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      });
+    });
+  }
+
+  // Projects / Work Page Interactive Filter Tabs
+  const projFilterBtns = Array.from(document.querySelectorAll("#proj-filter-bar .proj-filter-btn"));
+  const projGridCards = Array.from(document.querySelectorAll("#projects-page-grid .project-page-card"));
+  if (projFilterBtns.length && projGridCards.length) {
+    projFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = (btn.getAttribute("data-proj-filter") || "all").toLowerCase();
+        projFilterBtns.forEach((b) => {
+          const active = b === btn;
+          b.className = "proj-filter-btn px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold transition-all cursor-pointer " +
+            (active ? "is-active bg-[#0058FF] text-white shadow-[0_6px_20px_rgba(0,88,255,0.35)]" : "bg-white/[0.06] text-white/75 border border-white/15 hover:bg-white/[0.12] hover:text-white");
+        });
+        projGridCards.forEach((card) => {
+          const cats = (card.getAttribute("data-proj-cats") || "").toLowerCase().split(/\s+/);
+          const show = filter === "all" || cats.includes(filter);
+          card.style.display = show ? "flex" : "none";
+          if (show) { card.style.opacity = "1"; card.style.transform = ""; }
+        });
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       });
     });
   }
@@ -1374,5 +1399,113 @@ document.addEventListener("DOMContentLoaded", function () {
     if (pLink) pLink.href = `post?id=${prevIdx}`;
     if (nLink) nLink.href = `post?id=${nextIdx}`;
   }
+
+  // --------------------------------------------------------------------------
+  // 16. MODERN GSAP 3 + SCROLLTRIGGER SITE-WIDE CHOREOGRAPHY
+  // --------------------------------------------------------------------------
+  (function initGSAPScrollEngine() {
+    if (typeof window.gsap === "undefined") return;
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const gsap = window.gsap;
+    if (typeof window.ScrollTrigger !== "undefined") {
+      gsap.registerPlugin(window.ScrollTrigger);
+    }
+
+    // Hero initial entrance animation (plays above the fold on load cleanly)
+    const heroSec = document.querySelector("main > section:first-of-type");
+    if (heroSec) {
+      const heroTargets = heroSec.querySelectorAll("nav[aria-label='Breadcrumb'], h1, h1 + p, .hero-cta-wrap, .header-cta-btn");
+      if (heroTargets.length) {
+        gsap.from(heroTargets, {
+          y: 22,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity"
+        });
+      }
+    }
+
+    if (typeof window.ScrollTrigger === "undefined") return;
+    const ScrollTrigger = window.ScrollTrigger;
+
+    // Section Headings & Dividers Scroll Reveal
+    const headings = gsap.utils.toArray("main section:not(:first-of-type) h2");
+    headings.forEach((h2) => {
+      gsap.from(h2, {
+        y: 26,
+        opacity: 0,
+        duration: 0.65,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: h2,
+          start: "top 90%",
+          once: true
+        }
+      });
+    });
+
+    // Staggered Batch Reveals for Card Grids & Feature Blocks
+    const batchSelectors = [
+      "#portfolio article",
+      "#why-blackroc .why-card",
+      "#services .service-accordion-item",
+      "#industries article",
+      "#faq .faq-item",
+      "#projects-page-grid .project-page-card",
+      "#team article",
+      "#why-choose .grid > div",
+      "#process .grid > div",
+      "#technologies .grid > div",
+      "#reviews-grid .review-card"
+    ];
+
+    batchSelectors.forEach((sel) => {
+      const els = gsap.utils.toArray(sel);
+      if (!els.length) return;
+      ScrollTrigger.batch(els, {
+        start: "top 91%",
+        once: true,
+        onEnter: (batch) => {
+          gsap.fromTo(
+            batch,
+            { y: 28, scale: 0.985, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.68,
+              stagger: 0.075,
+              ease: "power3.out",
+              clearProps: "transform,opacity"
+            }
+          );
+        }
+      });
+    });
+
+    // Subtle Scroll Scrub Motion on Showcase Imagery (safe outside sticky wrappers)
+    const scrubMedia = gsap.utils.toArray("#cta-section img, #portfolio article img");
+    scrubMedia.forEach((img) => {
+      gsap.fromTo(
+        img,
+        { scale: 1.05 },
+        {
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: img,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.9
+          }
+        }
+      );
+    });
+  })();
 
 });
