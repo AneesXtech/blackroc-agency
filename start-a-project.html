@@ -362,9 +362,10 @@
 </div></div>
 <!-- RIGHT COLUMN: DARK OBSIDIAN MULTI-STEP WIZARD CARD -->
 <div class="lg:col-span-6 flex min-w-0 w-full">
-<div class="w-full min-w-0 overflow-hidden rounded-3xl bg-[#0B0D14] text-white p-5 sm:p-8 lg:p-9 shadow-[0_24px_60px_-15px_rgba(11,13,20,0.45)] border border-white/10 flex flex-col justify-between" id="quote-wizard-card">
+<div class="w-full min-w-0 overflow-hidden rounded-3xl bg-[#0B0D14] text-white p-6 sm:p-8 lg:p-10 shadow-[0_24px_60px_-15px_rgba(11,13,20,0.45)] border border-white/10 flex flex-col justify-between gap-6" id="quote-wizard-card">
 <!-- 5-Step Progress Indicator -->
-<div class="mb-8">
+<div class="pb-6 border-b border-white/10">
+<p class="text-[11px] font-bold tracking-[0.12em] text-[#0058FF] text-center mb-4 uppercase">5-step project scope</p>
 <div class="flex items-center justify-between relative w-full min-w-0">
 <div aria-hidden="true" class="absolute inset-x-4 top-1/2 -translate-y-1/2 h-0.5 bg-white/15 z-0"></div>
 <div aria-hidden="true" class="absolute left-4 top-1/2 -translate-y-1/2 h-0.5 bg-[#0058FF] z-0 transition-all duration-300" id="qw-progress-line" style="width: 0%;"></div>
@@ -375,7 +376,8 @@
 <button class="qw-step-dot relative z-10 h-8 w-8 rounded-full bg-[#161925] text-white/60 text-xs font-bold flex items-center justify-center border-2 border-white/20 transition-all" data-goto-step="5" type="button">5</button>
 </div>
 </div>
-<form id="quote-wizard-form" novalidate="">
+<form class="flex-1 flex flex-col justify-between gap-6" id="quote-wizard-form" novalidate="">
+<div class="my-auto py-2">
 <!-- STEP 1: SERVICE SELECTION -->
 <div class="qw-panel" data-step="1">
 <h3 class="text-[20px] sm:text-[22px] font-bold text-center text-white mb-2">What type of work is required?</h3>
@@ -433,8 +435,9 @@
 <p class="hidden text-xs font-semibold text-red-400" id="qw-error-msg">Please enter your name, valid email address, and phone number.</p>
 </div>
 </div>
+</div>
 <!-- NAVIGATION ROW -->
-<div class="mt-7 flex items-center justify-between gap-3" id="qw-nav-row">
+<div class="pt-5 border-t border-white/10 flex items-center justify-between gap-3" id="qw-nav-row">
 <button class="invisible px-5 py-2.5 rounded-full border border-white/20 text-xs font-bold text-white/80 hover:text-white hover:border-white transition-all cursor-pointer" id="qw-prev-btn" type="button">← Back</button>
 <button class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0058FF] hover:bg-[#0047cc] text-white text-[13px] font-bold shadow-lg transition-all cursor-pointer" id="qw-next-btn" type="button">
 <span>Next</span>
