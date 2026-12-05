@@ -693,6 +693,26 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  const projFilterBtns = document.querySelectorAll(".proj-filter-btn");
+  const projGridCards = document.querySelectorAll(".project-page-card");
+  if (projFilterBtns.length && projGridCards.length) {
+    projFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-proj-filter") || "all";
+        projFilterBtns.forEach((b) => {
+          const active = b === btn;
+          b.className = "proj-filter-btn px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold transition-all cursor-pointer " +
+            (active ? "bg-[#0058FF] text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200");
+        });
+        projGridCards.forEach((card) => {
+          const cats = (card.getAttribute("data-proj-cats") || "").toLowerCase();
+          const show = filter === "all" || cats.split(/\s+/).includes(filter);
+          card.style.display = show ? "flex" : "none";
+        });
+      });
+    });
+  }
+
   // --------------------------------------------------------------------------
   // 15. LONG-FORM SEO INSIGHT ARTICLE READER (?id=1..10) & CONTACT PAGE FORM
   // --------------------------------------------------------------------------

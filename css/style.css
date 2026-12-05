@@ -825,7 +825,9 @@ html, body, h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, select {
   display: block;
 }
 #portfolio .case-study-glass-overlay,
-#portfolio a.group .case-study-glass-overlay {
+#portfolio a.group .case-study-glass-overlay,
+.case-study-card .case-study-glass-overlay,
+a.group .case-study-glass-overlay {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
@@ -835,7 +837,9 @@ html, body, h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, select {
               transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 #portfolio .case-study-card:hover .case-study-glass-overlay,
-#portfolio a.group:hover .case-study-glass-overlay {
+#portfolio a.group:hover .case-study-glass-overlay,
+.case-study-card:hover .case-study-glass-overlay,
+a.group:hover .case-study-glass-overlay {
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
