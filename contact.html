@@ -361,12 +361,12 @@
               <form id="contact-page-form" class="flex-1 flex flex-col justify-between gap-4">
                 <div class="space-y-4">
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input type="text" required placeholder="Full name*" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-[#0058FF] focus:outline-none"/>
-                    <input type="email" required placeholder="Email address*" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-[#0058FF] focus:outline-none"/>
+                    <input name="name" type="text" required placeholder="Full name*" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-[#0058FF] focus:outline-none"/>
+                    <input name="email" type="email" required placeholder="Email address*" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-[#0058FF] focus:outline-none"/>
                   </div>
                   <div class="space-y-4">
-                    <input type="tel" placeholder="Phone / WhatsApp number" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-[#0058FF] focus:outline-none"/>
-                    <select aria-label="Service of interest" class="w-full rounded-xl bg-[#121622] border border-white/15 px-4 py-3.5 text-sm text-white focus:border-[#0058FF] focus:outline-none">
+                    <input name="phone" type="tel" placeholder="Phone / WhatsApp number" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-[#0058FF] focus:outline-none"/>
+                    <select name="service" aria-label="Service of interest" class="w-full rounded-xl bg-[#121622] border border-white/15 px-4 py-3.5 text-sm text-white focus:border-[#0058FF] focus:outline-none">
                       <option value="Website Design & Development">Website design &amp; development</option>
                       <option value="Brand Identity & Logo">Brand identity &amp; logo</option>
                       <option value="Shopify / WooCommerce Store">Shopify &amp; WooCommerce store</option>
@@ -374,7 +374,7 @@
                       <option value="Digital Marketing & Reviews">Digital marketing &amp; SEO reviews</option>
                     </select>
                   </div>
-                  <textarea rows="5" required placeholder="Tell us about your project, goals, and timeline..." class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-[#0058FF] focus:outline-none"></textarea>
+                  <textarea name="message" rows="5" required placeholder="Tell us about your project, goals, and timeline..." class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-[#0058FF] focus:outline-none"></textarea>
                 </div>
                 <div>
                   <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

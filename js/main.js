@@ -512,18 +512,58 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  async function sendBlackrocMail(payload, btnEl) {
+    const origText = btnEl ? btnEl.textContent : "";
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.style.opacity = "0.7";
+    }
+    try {
+      const res = await fetch("send-mail.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) {
+        throw new Error(json.message || "Delivery failed");
+      }
+      return { ok: true, message: json.message };
+    } catch (err) {
+      return { ok: false, message: err.message || "Please email info@blackrocagency.co.uk or call +44 7337 135036." };
+    } finally {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.style.opacity = "";
+        if (origText && !btnEl.querySelector("svg")) btnEl.textContent = origText;
+      }
+    }
+  }
+
   const contactForm = document.getElementById("home-contact-form");
   if (contactForm) {
-    contactForm.addEventListener("submit", function (e) {
+    contactForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       let statusEl = contactForm.querySelector(".contact-submit-status");
       if (!statusEl) {
         statusEl = document.createElement("p");
-        statusEl.className = "contact-submit-status text-sm font-semibold text-[#0058FF] mt-3";
         contactForm.appendChild(statusEl);
       }
-      statusEl.textContent = "Thank you! Your project enquiry has been received. Our team will respond within 24 hours.";
-      contactForm.reset();
+      statusEl.className = "contact-submit-status text-sm font-semibold text-[#0058FF] mt-3";
+      statusEl.textContent = "Sending your project enquiry...";
+      const btn = contactForm.querySelector('button[type="submit"]');
+      const result = await sendBlackrocMail({
+        source: "Homepage Contact Form",
+        name: contactForm.querySelector("#contact-name")?.value || "",
+        email: contactForm.querySelector("#contact-email")?.value || "",
+        phone: contactForm.querySelector("#contact-phone")?.value || "",
+        company: contactForm.querySelector("#contact-company")?.value || "",
+        service: contactForm.querySelector("#contact-service")?.value || "",
+        message: contactForm.querySelector("#contact-message")?.value || ""
+      }, btn);
+      statusEl.className = "contact-submit-status text-sm font-semibold mt-3 " + (result.ok ? "text-[#25D366]" : "text-red-400");
+      statusEl.textContent = result.message;
+      if (result.ok) contactForm.reset();
     });
   }
 
@@ -541,14 +581,26 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     const exitForm = exitPopup.querySelector(".exit-intent-popup__form");
     if (exitForm) {
-      exitForm.addEventListener("submit", (e) => {
+      exitForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const st = exitForm.querySelector(".exit-intent-popup__status");
+        const emailVal = exitForm.querySelector('input[type="email"]')?.value || "";
+        const btn = exitForm.querySelector('button[type="submit"]');
         if (st) {
-          st.className = "exit-intent-popup__status is-success";
-          st.textContent = "Audit request received! Check your inbox shortly.";
+          st.className = "exit-intent-popup__status";
+          st.textContent = "Sending request...";
         }
-        exitForm.reset();
+        const result = await sendBlackrocMail({
+          source: "Exit Intent Growth Audit",
+          name: "Website Audit Visitor",
+          email: emailVal,
+          message: "Requested complimentary website and SEO audit."
+        }, btn);
+        if (st) {
+          st.className = "exit-intent-popup__status " + (result.ok ? "is-success" : "is-error");
+          st.textContent = result.ok ? "Audit request received! Check your inbox shortly." : result.message;
+        }
+        if (result.ok) exitForm.reset();
       });
     }
   }
@@ -668,13 +720,19 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    qwForm.addEventListener("submit", (e) => {
+    qwForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("qw-name")?.value.trim();
       const email = document.getElementById("qw-email")?.value.trim();
       const phone = document.getElementById("qw-phone")?.value.trim();
+      const company = document.getElementById("qw-company")?.value.trim() || "";
+      const website = document.getElementById("qw-website")?.value.trim() || "";
+      const notes = document.getElementById("qw-notes")?.value.trim() || "";
       if (!name || !email || !email.includes("@") || !phone) {
-        if (errBox) errBox.classList.remove("hidden");
+        if (errBox) {
+          errBox.textContent = "Please enter your name, valid email address, and phone number.";
+          errBox.classList.remove("hidden");
+        }
         return;
       }
       if (errBox) errBox.classList.add("hidden");
@@ -683,8 +741,29 @@ document.addEventListener("DOMContentLoaded", function () {
       const budget = qwForm.querySelector('[data-qw-budget].is-selected')?.getAttribute("data-qw-budget") || "To be discussed";
       const timeline = qwForm.querySelector('[data-qw-timeline].is-selected')?.getAttribute("data-qw-timeline") || "Flexible";
 
+      const result = await sendBlackrocMail({
+        source: "5-Step Project Quote Wizard",
+        name,
+        email,
+        phone,
+        company,
+        website,
+        service: services,
+        budget,
+        timeline,
+        message: notes
+      }, submitBtn);
+
+      if (!result.ok) {
+        if (errBox) {
+          errBox.textContent = result.message;
+          errBox.classList.remove("hidden");
+        }
+        return;
+      }
+
       if (summaryTxt) {
-        summaryTxt.textContent = `Thanks ${name}! Our Preston studio has logged your request for ${services} (${budget} • ${timeline}). We will send your tailored proposal to ${email} within 24 hours.`;
+        summaryTxt.textContent = `Thanks ${name}! Our Preston studio has logged your request for ${services} (${budget} • ${timeline}). We have emailed a confirmation copy and will send your tailored proposal to ${email} within 24 hours.`;
       }
       qwForm.classList.add("hidden");
       if (successBox) successBox.classList.remove("hidden");
@@ -777,14 +856,29 @@ document.addEventListener("DOMContentLoaded", function () {
   // --------------------------------------------------------------------------
   const cpForm = document.getElementById("contact-page-form");
   if (cpForm) {
-    cpForm.addEventListener("submit", (e) => {
+    cpForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const st = document.getElementById("cp-status");
+      const btn = cpForm.querySelector('button[type="submit"]');
       if (st) {
-        st.textContent = "Thank you! Your message has been sent to our Preston studio. We will respond within one working day.";
+        st.className = "text-sm font-semibold text-[#0058FF] pt-2";
+        st.textContent = "Sending your message...";
         st.classList.remove("hidden");
       }
-      cpForm.reset();
+      const result = await sendBlackrocMail({
+        source: "Contact Page Enquiry",
+        name: cpForm.querySelector('input[type="text"]')?.value || "",
+        email: cpForm.querySelector('input[type="email"]')?.value || "",
+        phone: cpForm.querySelector('input[type="tel"]')?.value || "",
+        service: cpForm.querySelector("select")?.value || "",
+        message: cpForm.querySelector("textarea")?.value || ""
+      }, btn);
+      if (st) {
+        st.className = "text-sm font-semibold pt-2 " + (result.ok ? "text-[#25D366]" : "text-red-400");
+        st.textContent = result.message;
+        st.classList.remove("hidden");
+      }
+      if (result.ok) cpForm.reset();
     });
   }
 
