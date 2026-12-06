@@ -40,155 +40,137 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="css/style.css" rel="stylesheet" />
   <style>
-    /* Scoped Flagship About Us Architectural Styles */
-    .ab-ellipse-glow {
-      position: relative;
+    /* Scoped Architectural Styles for Exact About Us Page (Zero impact on other pages) */
+    #main-header:not(.is-scrolled):not(.menu-open) #header-logo-white {
+      display: none !important;
+    }
+    #main-header:not(.is-scrolled):not(.menu-open) #header-logo-dark {
+      display: block !important;
+    }
+    #main-header:not(.is-scrolled):not(.menu-open) .nav-link-item,
+    #main-header:not(.is-scrolled):not(.menu-open) .nav-contact-item,
+    #main-header:not(.is-scrolled):not(.menu-open) #mobile-menu-btn {
+      color: #0B0C0D !important;
+    }
+    #main-header:not(.is-scrolled):not(.menu-open) .nav-link-item:hover {
+      color: #0058FF !important;
     }
 
-    .ab-hero-gradient-text {
-      background: linear-gradient(125deg, #ffffff 0%, #dbeafe 42%, #3b82f6 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    /* Section 1: Light Soft Cobalt Atmospheric Hero */
+    .ab-hero-surface {
+      background: linear-gradient(180deg, #FBFBFE 0%, #F1F5FF 60%, #DFE8FF 100%);
     }
 
-    .ab-italic-accent {
-      font-style: italic;
-      color: #0058FF;
-      font-weight: 700;
+    /* Bottom FAQ -> CTA Ice Cobalt Glow Backdrop */
+    .ab-bottom-atmosphere {
+      background: linear-gradient(180deg, #FAF9F7 0%, #EFF3FF 52%, #DCE5FF 100%);
     }
 
-    .ab-italic-accent-light {
-      font-style: italic;
-      color: #60A5FA;
-      font-weight: 700;
-    }
-
-    /* Section 2: Infinite Full-Bleed Showcase Marquee */
-    .ab-marquee-viewport {
+    /* Infinite Staggered Photo Loop Slider Bottom of Hero */
+    .ab-loop-viewport {
       overflow: hidden;
       width: 100%;
     }
-
-    .ab-marquee-track {
+    .ab-loop-track {
       display: flex;
-      gap: 1.25rem;
+      align-items: center;
+      gap: 2rem;
       width: max-content;
-      animation: abSlowMarquee 44s linear infinite;
+      animation: abInfiniteLoop 42s linear infinite;
     }
-
-    .ab-marquee-viewport:hover .ab-marquee-track {
+    .ab-loop-viewport:hover .ab-loop-track {
       animation-play-state: paused;
     }
-
-    .ab-marquee-slide {
-      width: 280px;
+    .ab-loop-tile {
       flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+      background: #ffffff;
     }
-
-    @media (min-width: 640px) {
-      .ab-marquee-slide {
-        width: 360px;
+    .ab-loop-tile-wide {
+      width: 320px;
+      height: 220px;
+    }
+    .ab-loop-tile-tall {
+      width: 240px;
+      height: 310px;
+    }
+    .ab-loop-tile-inset {
+      width: 250px;
+      height: 250px;
+      padding: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F6F7FB;
+    }
+    @media (min-width: 768px) {
+      .ab-loop-tile-wide {
+        width: 410px;
+        height: 270px;
+      }
+      .ab-loop-tile-tall {
+        width: 280px;
+        height: 360px;
+      }
+      .ab-loop-tile-inset {
+        width: 300px;
+        height: 300px;
+        padding: 36px;
       }
     }
-
-    @media (min-width: 1024px) {
-      .ab-marquee-slide {
-        width: 440px;
-      }
-    }
-
-    @keyframes abSlowMarquee {
+    @keyframes abInfiniteLoop {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* Section 4: 5-Stage Proven Process Interactive Step Tabs */
-    .ab-proc-tab {
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .ab-proc-tab.is-active {
-      background: #0058FF;
-      border-color: #0058FF;
-      color: #ffffff;
-      box-shadow: 0 10px 28px rgba(0, 88, 255, 0.35);
-    }
-
-    .ab-proc-tab:not(.is-active):hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.28);
-      color: #ffffff;
-    }
-
-    .ab-proc-panel {
-      display: none;
-      animation: abFadeSlideUp 0.35s ease forwards;
-    }
-
-    .ab-proc-panel.is-active {
-      display: grid;
-    }
-
-    @keyframes abFadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Section 5: Elevating Brands 6-Row Touchpoint Switcher */
-    .ab-touch-row {
-      position: relative;
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .ab-touch-row::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: #0058FF;
-      transform: scaleY(0);
-      transition: transform 0.28s ease;
-    }
-
-    .ab-touch-row.is-active {
-      background: #F8FAFC;
-      border-color: rgba(0, 88, 255, 0.45);
-      padding-left: 1.5rem;
-    }
-
-    .ab-touch-row.is-active::before {
-      transform: scaleY(1);
-    }
-
-    .ab-touch-row:hover:not(.is-active) {
-      background: #F8FAFC;
-    }
-
-    /* Section 6: Globe Spin Accent */
+    /* Wireframe Globe Spin & Isometric Float */
     .ab-globe-spin {
       animation: abSpinSlow 18s linear infinite;
     }
-
     @keyframes abSpinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    /* Section 8: FAQ Accordion Transition */
+    /* Isometric Process Diagram Floating Accent */
+    .ab-iso-svg {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ab-proc-row:hover .ab-iso-svg {
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    /* Section 4: Elevating Brands Minimal Grid Blocks */
+    .ab-touch-block {
+      cursor: pointer;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .ab-touch-block.is-active h3 {
+      color: #0058FF;
+    }
+    .ab-touch-block.is-active .ab-touch-bar {
+      background-color: #0058FF;
+      width: 100%;
+    }
+    .ab-touch-bar {
+      height: 1.5px;
+      background-color: #D1D5DB;
+      transition: background-color 0.3s ease;
+    }
+
+    /* FAQ + / x Animation */
     .ab-faq-btn[aria-expanded="true"] .ab-faq-plus {
       transform: rotate(45deg);
       color: #0058FF;
     }
-
     .ab-faq-plus {
-      transition: transform 0.28s ease, color 0.28s ease;
+      transition: transform 0.25s ease, color 0.25s ease;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .ab-marquee-track, .ab-globe-spin { animation: none; }
+      .ab-loop-track, .ab-globe-spin { animation: none; }
     }
   </style>
   <script type="application/ld+json">
@@ -596,438 +578,405 @@
     </div>
   </div>
 
-  <main class="relative z-10 w-full overflow-x-clip">
-  <!-- 01. ARCHITECTURAL SECONDARY HERO -->
-  <section class="relative bg-[#07090F] pt-36 pb-16 sm:pt-44 sm:pb-20 overflow-hidden">
-    <!-- Subtle Elliptical Orbital Halo SVG -->
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
-      <svg class="w-[1150px] max-w-none h-auto opacity-30" viewBox="0 0 1200 520" fill="none">
-        <ellipse cx="600" cy="260" rx="560" ry="200" stroke="url(#abHeroEllipse)" stroke-width="1.2" stroke-dasharray="6 8"/>
-        <ellipse cx="600" cy="260" rx="410" ry="135" stroke="url(#abHeroEllipse)" stroke-width="1" opacity="0.55"/>
-        <defs>
-          <linearGradient id="abHeroEllipse" x1="40" y1="60" x2="1160" y2="460" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#0058FF" stop-opacity="0"/>
-            <stop offset="0.5" stop-color="#0058FF" stop-opacity="0.9"/>
-            <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
+  <main class="relative z-10 w-full overflow-x-clip bg-white text-[#0B0C0D]">
+  <!-- 01. EDITORIAL HERO + STAGGERED INFINITE LOOP SLIDER -->
+  <section class="relative ab-hero-surface pt-36 pb-16 sm:pt-44 sm:pb-24 overflow-hidden">
+    <!-- Subtle Dotted Elliptical Orbit Ring -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-12 flex justify-center overflow-hidden">
+      <svg class="w-[1050px] max-w-none h-auto opacity-55" viewBox="0 0 1100 440" fill="none">
+        <ellipse cx="550" cy="220" rx="500" ry="175" transform="rotate(-10 550 220)" stroke="#0058FF" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 5"/>
       </svg>
     </div>
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(ellipse 65% 75% at 50% 0%, rgba(0, 88, 255, 0.24) 0%, rgba(0, 88, 255, 0.04) 55%, transparent 100%);"></div>
 
-    <div class="site-full-grid relative z-10 text-center">
-      <div class="site-full-grid-inner max-w-4xl mx-auto">
-        <nav aria-label="Breadcrumb" class="inline-flex items-center gap-2 text-[12.5px] font-semibold text-white/60 mb-6">
-          <a href="./" class="hover:text-white transition-colors">Home</a>
-          <span>&rsaquo;</span>
-          <span class="text-[#0058FF]">About us</span>
-        </nav>
-
-        <h1 class="text-[40px] sm:text-[58px] lg:text-[70px] font-extrabold tracking-[-0.032em] leading-[1.06] text-white">
-          A digital partner for modern <span class="text-white/40 font-normal">&mdash;</span> <span class="ab-hero-gradient-text">UK brands</span>
+    <div class="site-full-grid relative z-10">
+      <div class="site-full-grid-inner max-w-6xl mx-auto">
+        <!-- Oversized Architectural Display Title matching reference layout -->
+        <h1 class="text-center text-[38px] sm:text-[58px] lg:text-[72px] xl:text-[80px] font-extrabold tracking-[-0.03em] leading-[1.03] text-[#0B0C0D]">
+          <span class="block">A digital partner</span>
+          <span class="block mt-1">for modern <span class="text-gray-400 font-light mx-1 sm:mx-2">&mdash;</span> UK brands</span>
         </h1>
 
-        <p class="mt-6 text-[16px] sm:text-[19px] text-white/75 leading-relaxed max-w-2xl mx-auto font-medium">
-          We partner with ambitious companies to design, engineer, and grow digital experiences that win customers, not just compliments.
-        </p>
+        <!-- Offset Right-Half Subtitle Placement -->
+        <div class="mt-6 sm:mt-8 grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-start-7 lg:col-span-5">
+            <p class="text-[15.5px] sm:text-[17px] text-[#374151] leading-relaxed font-medium">
+              We partner with ambitious companies across the UK to build websites &amp; digital systems that win customers, not just compliments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <a href="start-a-project" class="bk-pill-btn group relative inline-flex w-fit shrink-0 items-center overflow-hidden rounded-full py-0.5 pl-0.5 pr-5 font-bold transition-all duration-300 h-[46px] text-[14px] bg-white text-[#0B0C0D] shadow-lg hover:shadow-[#0058FF]/30 border border-white/20 cursor-pointer">
-            <span aria-hidden="true" class="header-btn-bubble absolute left-0.5 top-0.5 bottom-0.5 rounded-full transition-[width] duration-500 ease-out group-hover:w-[calc(100%-0.25rem)] w-[40px] bg-[#0058FF]"></span>
-            <span class="relative z-10 flex items-center gap-2.5">
-              <span class="flex shrink-0 items-center justify-center h-[40px] w-[40px] rounded-full">
-                <svg class="h-3.5 w-3.5 transition-transform duration-500 ease-out group-hover:rotate-[45deg] text-white" fill="none" viewBox="0 0 22 22"><path d="M18.1408 1.52731L4.47269 20.1408" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.68933 3.58789L18.14 1.52731L20.2006 14.978" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-              </span>
-              <span class="pl-1 pr-0.5 transition-colors duration-300 text-[#0B0C0D] group-hover:text-white whitespace-nowrap">Start a project</span>
-            </span>
-          </a>
-          <a href="#process" class="px-5 h-[46px] rounded-full border border-white/20 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/40 text-white text-[13.5px] font-bold transition-all inline-flex items-center">Explore our process &darr;</a>
+    <!-- Bottom Infinite Staggered Loop Image Slider -->
+    <div class="relative z-10 mt-12 sm:mt-16 ab-loop-viewport">
+      <div class="ab-loop-track px-4">
+        <!-- Loop Set A -->
+        <div class="ab-loop-tile ab-loop-tile-wide">
+          <img src="assets/imagevideos/everdry-preston.webp" alt="EverDry Ltd UK website showcase" class="w-full h-full object-cover" loading="eager" decoding="async"/>
+        </div>
+        <div class="ab-loop-tile ab-loop-tile-tall">
+          <img src="assets/images/industry_05_professional_services.webp" alt="Blackroc studio consultation" class="w-full h-full object-cover" loading="eager" decoding="async"/>
+        </div>
+        <div class="ab-loop-tile ab-loop-tile-inset">
+          <img src="assets/images/branding_showcase.webp" alt="Brand system design craft" class="w-full h-full object-cover rounded shadow-sm" loading="eager" decoding="async"/>
+        </div>
+        <div class="ab-loop-tile ab-loop-tile-wide">
+          <img src="assets/images/website_dev_showcase.webp" alt="Digital agency UI engineering desk" class="w-full h-full object-cover" loading="eager" decoding="async"/>
+        </div>
+        <div class="ab-loop-tile ab-loop-tile-tall">
+          <img src="assets/imagevideos/blackroc-herbals.webp" alt="Blackroc Herbals Shopify store" class="w-full h-full object-cover" loading="eager" decoding="async"/>
+        </div>
+        <div class="ab-loop-tile ab-loop-tile-inset">
+          <img src="assets/images/creative_services_showcase.webp" alt="Studio creative media work" class="w-full h-full object-cover rounded shadow-sm" loading="eager" decoding="async"/>
+        </div>
+
+        <!-- Loop Set B (Seamless Repeat) -->
+        <div aria-hidden="true" class="ab-loop-tile ab-loop-tile-wide">
+          <img src="assets/imagevideos/everdry-preston.webp" alt="" class="w-full h-full object-cover" loading="lazy" decoding="async"/>
+        </div>
+        <div aria-hidden="true" class="ab-loop-tile ab-loop-tile-tall">
+          <img src="assets/images/industry_05_professional_services.webp" alt="" class="w-full h-full object-cover" loading="lazy" decoding="async"/>
+        </div>
+        <div aria-hidden="true" class="ab-loop-tile ab-loop-tile-inset">
+          <img src="assets/images/branding_showcase.webp" alt="" class="w-full h-full object-cover rounded shadow-sm" loading="lazy" decoding="async"/>
+        </div>
+        <div aria-hidden="true" class="ab-loop-tile ab-loop-tile-wide">
+          <img src="assets/images/website_dev_showcase.webp" alt="" class="w-full h-full object-cover" loading="lazy" decoding="async"/>
+        </div>
+        <div aria-hidden="true" class="ab-loop-tile ab-loop-tile-tall">
+          <img src="assets/imagevideos/blackroc-herbals.webp" alt="" class="w-full h-full object-cover" loading="lazy" decoding="async"/>
+        </div>
+        <div aria-hidden="true" class="ab-loop-tile ab-loop-tile-inset">
+          <img src="assets/images/creative_services_showcase.webp" alt="" class="w-full h-full object-cover rounded shadow-sm" loading="lazy" decoding="async"/>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 02. FULL-BLEED INFINITE STUDIO & WORK SHOWCASE MARQUEE -->
-  <section aria-label="Studio &amp; Work Showcase" class="relative bg-[#07090F] pb-16 sm:pb-24 border-b border-white/10">
-    <div class="ab-marquee-viewport">
-      <div class="ab-marquee-track px-3">
-        <!-- Set A -->
-        <div class="ab-marquee-slide rounded-2xl overflow-hidden border border-white/15 bg-[#0D121F] aspect-[16/10] relative group">
-          <img src="assets/images/website_dev_showcase.webp" alt="Bespoke web development at Blackroc Agency" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="eager" decoding="async"/>
-          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3.5 left-4 text-xs font-bold text-white/90">Web Engineering &amp; UI Architecture</span>
-        </div>
-
-        <div class="ab-marquee-slide rounded-2xl overflow-hidden border border-white/15 bg-[#0D121F] aspect-[16/10] relative group">
-          <img src="assets/images/branding_showcase.webp" alt="Brand strategy and visual identity systems" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="eager" decoding="async"/>
-          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3.5 left-4 text-xs font-bold text-white/90">Brand Identity &amp; Design Systems</span>
-        </div>
-
-        <div class="ab-marquee-slide rounded-2xl overflow-hidden border border-white/15 bg-[#0D121F] aspect-[16/10] relative group">
-          <img src="assets/imagevideos/everdry-preston.webp" alt="EverDry Ltd UK website project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="eager" decoding="async"/>
-          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3.5 left-4 text-xs font-bold text-white/90">EverDry Ltd &bull; UK Trades Flagship</span>
-        </div>
-
-        <div class="ab-marquee-slide rounded-2xl overflow-hidden border border-white/15 bg-[#0D121F] aspect-[16/10] relative group">
-          <img src="assets/images/creative_services_showcase.webp" alt="Commercial creative and campaign production" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="eager" decoding="async"/>
-          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3.5 left-4 text-xs font-bold text-white/90">Creative Production &amp; Video</span>
-        </div>
-
-        <div class="ab-marquee-slide rounded-2xl overflow-hidden border border-white/15 bg-[#0D121F] aspect-[16/10] relative group">
-          <img src="assets/imagevideos/blackroc-herbals.webp" alt="Blackroc Herbals e-commerce storefront" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="eager" decoding="async"/>
-          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3.5 left-4 text-xs font-bold text-white/90">Shopify Plus &amp; D2C Retail</span>
-        </div>
-
-        <div class="ab-marquee-slide rounded-2xl overflow-hidden border border-white/15 bg-[#0D121F] aspect-[16/10] relative group">
-          <img src="assets/images/reputation_showcase.webp" alt="Digital marketing and UK reputation growth" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="eager" decoding="async"/>
-          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3.5 left-4 text-xs font-bold text-white/90">Local SEO &amp; Reputation Growth</span>
-        </div>
-
-        <!-- Set B (seamless duplicate loop) -->
-        <div aria-hidden="true" class="ab-marquee-slide rounded-2xl overflow-hidden border border-white/15 bg-[#0D121F] aspect-[16/10] relative group">
-          <img src="assets/images/website_dev_showcase.webp" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async"/>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3.5 left-4 text-xs font-bold text-white/90">Web Engineering &amp; UI Architecture</span>
-        </div>
-
-        <div aria-hidden="true" class="ab-marquee-slide rounded-2xl overflow-hidden border border-white/15 bg-[#0D121F] aspect-[16/10] relative group">
-          <img src="assets/images/branding_showcase.webp" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async"/>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3.5 left-4 text-xs font-bold text-white/90">Brand Identity &amp; Design Systems</span>
-        </div>
-
-        <div aria-hidden="true" class="ab-marquee-slide rounded-2xl overflow-hidden border border-white/15 bg-[#0D121F] aspect-[16/10] relative group">
-          <img src="assets/imagevideos/everdry-preston.webp" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async"/>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3.5 left-4 text-xs font-bold text-white/90">EverDry Ltd &bull; UK Trades Flagship</span>
-        </div>
-
-        <div aria-hidden="true" class="ab-marquee-slide rounded-2xl overflow-hidden border border-white/15 bg-[#0D121F] aspect-[16/10] relative group">
-          <img src="assets/images/creative_services_showcase.webp" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async"/>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3.5 left-4 text-xs font-bold text-white/90">Creative Production &amp; Video</span>
-        </div>
-
-        <div aria-hidden="true" class="ab-marquee-slide rounded-2xl overflow-hidden border border-white/15 bg-[#0D121F] aspect-[16/10] relative group">
-          <img src="assets/imagevideos/blackroc-herbals.webp" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async"/>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3.5 left-4 text-xs font-bold text-white/90">Shopify Plus &amp; D2C Retail</span>
-        </div>
-
-        <div aria-hidden="true" class="ab-marquee-slide rounded-2xl overflow-hidden border border-white/15 bg-[#0D121F] aspect-[16/10] relative group">
-          <img src="assets/images/reputation_showcase.webp" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async"/>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3.5 left-4 text-xs font-bold text-white/90">Local SEO &amp; Reputation Growth</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03. CENTERED EDITORIAL STATEMENT (CRISP WHITE — "THE WORK SHOULD LOOK GOOD. THE NUMBERS SHOULD LOOK BETTER.") -->
-  <section id="story" class="relative bg-white text-[#0B0C0D] py-20 sm:py-28 overflow-hidden scroll-mt-24">
+  <!-- 02. CENTERED PHILOSOPHY STATEMENT (WARM CRISP WHITE) -->
+  <section id="story" class="relative bg-[#FAF9F7] text-[#0B0C0D] py-24 sm:py-36 overflow-hidden scroll-mt-24">
+    <!-- Oversized Subtle Orbital Ellipse -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center">
-      <svg class="w-[820px] max-w-none h-auto opacity-30" viewBox="0 0 820 340" fill="none">
-        <ellipse cx="410" cy="170" rx="390" ry="150" stroke="#0058FF" stroke-opacity="0.22" stroke-width="1"/>
+      <svg class="w-[1000px] max-w-none h-auto opacity-45" viewBox="0 0 1000 500" fill="none">
+        <ellipse cx="500" cy="250" rx="450" ry="200" transform="rotate(-14 500 250)" stroke="#0058FF" stroke-opacity="0.18" stroke-width="1"/>
       </svg>
     </div>
 
     <div class="site-full-grid relative z-10 text-center">
       <div class="site-full-grid-inner max-w-4xl mx-auto">
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#F8FAFC] border border-gray-200 text-[12px] font-bold text-[#0B0C0D] mb-7 shadow-2xs">
-          <svg class="h-4 w-4 text-[#0058FF] ab-globe-spin" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-          <span>Preston Studio &bull; PR1 4HR, UK</span>
+        <div class="inline-flex flex-col items-center gap-2 mb-6">
+          <svg class="h-7 w-7 text-[#0058FF] ab-globe-spin" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          <span class="text-[11px] font-bold tracking-[0.12em] text-gray-500">Preston HQ &bull; PR1 4HR</span>
         </div>
 
-        <h2 class="text-[34px] sm:text-[50px] lg:text-[58px] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#0B0C0D]">
+        <h2 class="text-[36px] sm:text-[54px] lg:text-[64px] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#0B0C0D]">
           The work should look good.<br/>
-          The <span class="ab-italic-accent">numbers</span> should look better.
+          The <em class="italic font-bold">numbers</em> should look better.
         </h2>
 
-        <p class="mt-6 text-[16px] sm:text-[18px] text-gray-600 leading-relaxed max-w-2xl mx-auto">
-          From <strong class="text-[#0B0C0D]">13 Carr Street, Preston</strong>, we&rsquo;ve believed great websites should earn their place in your business&mdash;attracting qualified buyers, building regional pipeline, and helping ambitious UK brands win more customers.
+        <p class="mt-6 text-[15.5px] sm:text-[17.5px] text-gray-600 leading-relaxed max-w-2xl mx-auto">
+          From 13 Carr Street, Preston, PR1 4HR, we&rsquo;ve believed great websites should earn their place in your business&mdash;attracting qualified buyers, building commercial pipeline, and helping you win more customers.
         </p>
-
-        <div class="mt-12 pt-10 border-t border-gray-200 flex flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-6">
-          <div class="text-center">
-            <p class="ab-story-counter text-[34px] sm:text-[42px] font-extrabold text-[#0B0C0D] leading-none">5.0★</p>
-            <p class="mt-1.5 text-xs font-bold uppercase tracking-wider text-[#0058FF]">Client Satisfaction</p>
-          </div>
-          <div class="hidden sm:block h-10 w-px bg-gray-200"></div>
-          <div class="text-center">
-            <p class="ab-story-counter text-[34px] sm:text-[42px] font-extrabold text-[#0B0C0D] leading-none">100%</p>
-            <p class="mt-1.5 text-xs font-bold uppercase tracking-wider text-[#0058FF]">Code &amp; IP Ownership</p>
-          </div>
-          <div class="hidden sm:block h-10 w-px bg-gray-200"></div>
-          <div class="text-center">
-            <p class="ab-story-counter text-[34px] sm:text-[42px] font-extrabold text-[#0B0C0D] leading-none">24h</p>
-            <p class="mt-1.5 text-xs font-bold uppercase tracking-wider text-[#0058FF]">Direct UK SLA</p>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- 04. OUR PROVEN PROCESS (DARK OBSIDIAN — 5 INTERACTIVE STAGES: DISCOVERY -> BUILD & LAUNCH) -->
-  <section id="process" class="relative bg-[#07090F] text-white py-20 sm:py-28 border-y border-white/10 overflow-hidden scroll-mt-24">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 80% 15%, rgba(0, 88, 255, 0.16) 0%, transparent 55%);"></div>
+  <!-- 03. OUR PROVEN PROCESS — 6 ALTERNATING DARK ROWS WITH ISOMETRIC VECTOR DIAGRAMS -->
+  <section id="process" class="relative text-white py-24 sm:py-32 overflow-hidden scroll-mt-24" style="background: linear-gradient(180deg, #07090F 0%, #0C1222 55%, #111B33 100%);">
     <div class="site-full-grid relative z-10">
-      <div class="site-full-grid-inner">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-          <div class="max-w-xl">
-            <p class="text-[12.5px] font-bold text-[#60A5FA] tracking-[0.08em] mb-3">// Methodology</p>
-            <h2 class="text-[34px] sm:text-[46px] font-extrabold tracking-[-0.025em] leading-[1.08]">
-              Our <span class="ab-italic-accent-light">proven</span> process
-            </h2>
-          </div>
-          <p class="text-[15.5px] sm:text-[16.5px] text-white/75 leading-relaxed max-w-xl">
-            Great work starts with the right thinking. A collaborative, strategy-first process that turns complex business challenges into clear direction, distinctive design, and measurable results.
+      <div class="site-full-grid-inner max-w-6xl mx-auto">
+        <!-- Centered Header -->
+        <div class="text-center max-w-2xl mx-auto mb-20 sm:mb-28">
+          <h2 class="text-[36px] sm:text-[52px] lg:text-[60px] font-extrabold tracking-[-0.03em] leading-[1.08] text-white">
+            Our <em class="italic font-bold text-[#60A5FA]">proven</em> process
+          </h2>
+          <p class="mt-5 text-[15.5px] sm:text-[17px] text-white/75 leading-relaxed">
+            Great work starts with the right thinking. A collaborative, strategy-first process that turns complex challenges into clear direction, distinctive design, and measurable business results.
           </p>
         </div>
 
-        <!-- 5 Stage Navigation Pills -->
-        <div class="flex flex-wrap gap-2.5 sm:gap-3 mb-8" role="tablist" aria-label="Agency Process Stages">
-          <button type="button" role="tab" aria-selected="true" class="ab-proc-tab is-active px-4 sm:px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-[13px] sm:text-[14px] font-bold text-white/80 cursor-pointer focus:outline-none" data-step="1">
-            01 &nbsp;Discovery
-          </button>
-          <button type="button" role="tab" aria-selected="false" class="ab-proc-tab px-4 sm:px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-[13px] sm:text-[14px] font-bold text-white/80 cursor-pointer focus:outline-none" data-step="2">
-            02 &nbsp;Strategy
-          </button>
-          <button type="button" role="tab" aria-selected="false" class="ab-proc-tab px-4 sm:px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-[13px] sm:text-[14px] font-bold text-white/80 cursor-pointer focus:outline-none" data-step="3">
-            03 &nbsp;Foundation
-          </button>
-          <button type="button" role="tab" aria-selected="false" class="ab-proc-tab px-4 sm:px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-[13px] sm:text-[14px] font-bold text-white/80 cursor-pointer focus:outline-none" data-step="4">
-            04 &nbsp;Creative execution
-          </button>
-          <button type="button" role="tab" aria-selected="false" class="ab-proc-tab px-4 sm:px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-[13px] sm:text-[14px] font-bold text-white/80 cursor-pointer focus:outline-none" data-step="5">
-            05 &nbsp;Build &amp; launch
-          </button>
-        </div>
+        <!-- 6 Alternating Isometric Rows -->
+        <div class="space-y-24 sm:space-y-32">
 
-        <!-- Stage Display Panels -->
-        <div class="rounded-3xl bg-[#0D1018] border border-white/10 p-7 sm:p-10 lg:p-12 shadow-2xl">
-          <!-- Stage 1 -->
-          <div class="ab-proc-panel is-active grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-step-panel="1">
-            <div class="lg:col-span-7 space-y-4">
-              <div class="flex items-center gap-3">
-                <span class="text-sm font-extrabold text-[#60A5FA]">01</span>
-                <span class="h-px w-8 bg-white/20"></span>
-                <span class="text-xs font-bold uppercase tracking-wider text-white/60">Discovery</span>
+          <!-- ROW 01: DISCOVERY (TEXT LEFT, ISOMETRIC DIAGRAM RIGHT) -->
+          <div class="ab-proc-row grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <p class="text-[12px] font-bold tracking-[0.14em] text-[#60A5FA]">01</p>
+              <h3 class="text-[30px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.1] text-white">Discovery</h3>
+              <div class="pt-2 space-y-2">
+                <p class="text-[16px] sm:text-[17px] font-bold text-white">Finding clarity in the complexity.</p>
+                <p class="text-[14.5px] sm:text-[15.5px] text-white/70 leading-relaxed max-w-lg">
+                  Asking the right questions, exploring buyer perspectives, and uncovering commercial opportunities to move your business forward.
+                </p>
               </div>
-              <h3 class="text-[26px] sm:text-[34px] font-extrabold text-white leading-tight">Finding clarity in the complexity.</h3>
-              <p class="text-[15.5px] text-white/75 leading-relaxed max-w-xl">
-                Asking the right questions, exploring customer perspectives, and uncovering commercial opportunities to move your UK business forward.
-              </p>
+              <div class="h-px w-full bg-white/15 my-5"></div>
+              <div class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[13.5px] font-medium text-white/75">
+                <span>Business goals &amp; objectives</span>
+                <span>Audience &amp; buyer research</span>
+                <span>Competitive analysis</span>
+                <span>Website &amp; content audit</span>
+              </div>
             </div>
-            <div class="lg:col-span-5 bg-white/[0.03] border border-white/10 rounded-2xl p-6 space-y-3">
-              <p class="text-xs font-bold uppercase tracking-wider text-[#60A5FA] mb-2">Stage Deliverables</p>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Business goals &amp; objectives</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Audience &amp; buyer research</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Competitive analysis</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Website &amp; content audit</div>
+            <div class="lg:col-span-6 flex items-center justify-center">
+              <svg class="ab-iso-svg w-full max-w-[360px] h-auto" viewBox="0 0 360 280" fill="none">
+                <path d="M120 75 L220 35 L195 160 L95 190 Z" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+                <path d="M150 95 L265 65 L240 190 L130 220 Z" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+                <ellipse cx="195" cy="145" rx="70" ry="42" transform="rotate(-12 195 145)" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <polygon points="248,185 275,200 275,232 248,247 221,232 221,200" fill="#DBEAFE" stroke="#0058FF" stroke-width="1.5"/>
+                <circle cx="248" cy="216" r="6" fill="#0058FF"/>
+                <polyline points="221,200 248,216 275,200" stroke="#0058FF" stroke-width="1.2"/>
+                <line x1="248" y1="216" x2="248" y2="247" stroke="#0058FF" stroke-width="1.2"/>
+              </svg>
             </div>
           </div>
 
-          <!-- Stage 2 -->
-          <div class="ab-proc-panel grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-step-panel="2">
-            <div class="lg:col-span-7 space-y-4">
-              <div class="flex items-center gap-3">
-                <span class="text-sm font-extrabold text-[#60A5FA]">02</span>
-                <span class="h-px w-8 bg-white/20"></span>
-                <span class="text-xs font-bold uppercase tracking-wider text-white/60">Strategy</span>
-              </div>
-              <h3 class="text-[26px] sm:text-[34px] font-extrabold text-white leading-tight">Every move starts with a clear strategy.</h3>
-              <p class="text-[15.5px] text-white/75 leading-relaxed max-w-xl">
-                Aligning business goals, buyer insights, and local UK market opportunities to map the fastest digital path forward.
-              </p>
+          <!-- ROW 02: STRATEGY (ISOMETRIC DIAGRAM LEFT, TEXT RIGHT) -->
+          <div class="ab-proc-row grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-6 order-2 lg:order-1 flex items-center justify-center">
+              <svg class="ab-iso-svg w-full max-w-[380px] h-auto" viewBox="0 0 380 280" fill="none">
+                <polygon points="190,55 320,130 190,205 60,130" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <polygon points="190,115 225,135 190,155 155,135" fill="#0058FF" fill-opacity="0.85" stroke="#93C5FD" stroke-width="1.2"/>
+                <!-- Top Left Cube -->
+                <polygon points="110,65 138,81 138,113 110,129 82,113 82,81" fill="#F8FAFC" stroke="#0058FF" stroke-width="1.2"/>
+                <polyline points="82,81 110,97 138,81" stroke="#0058FF" stroke-width="1.2"/><line x1="110" y1="97" x2="110" y2="129" stroke="#0058FF" stroke-width="1.2"/>
+                <!-- Top Right Cube -->
+                <polygon points="270,82 296,97 296,127 270,142 244,127 244,97" fill="#F8FAFC" stroke="#0058FF" stroke-width="1.2"/>
+                <polyline points="244,97 270,112 296,97" stroke="#0058FF" stroke-width="1.2"/><line x1="270" y1="112" x2="270" y2="142" stroke="#0058FF" stroke-width="1.2"/>
+                <!-- Bottom Cube -->
+                <polygon points="158,175 186,191 186,223 158,239 130,223 130,191" fill="#F8FAFC" stroke="#0058FF" stroke-width="1.2"/>
+                <polyline points="130,191 158,207 186,191" stroke="#0058FF" stroke-width="1.2"/><line x1="158" y1="207" x2="158" y2="239" stroke="#0058FF" stroke-width="1.2"/>
+              </svg>
             </div>
-            <div class="lg:col-span-5 bg-white/[0.03] border border-white/10 rounded-2xl p-6 space-y-3">
-              <p class="text-xs font-bold uppercase tracking-wider text-[#60A5FA] mb-2">Stage Deliverables</p>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Digital strategy</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Buyer journeys</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Conversion strategy</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Content roadmap</div>
+            <div class="lg:col-span-6 order-1 lg:order-2 space-y-5">
+              <p class="text-[12px] font-bold tracking-[0.14em] text-[#60A5FA]">02</p>
+              <h3 class="text-[30px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.1] text-white">Strategy</h3>
+              <div class="pt-2 space-y-2">
+                <p class="text-[16px] sm:text-[17px] font-bold text-white">Every move starts with a clear strategy.</p>
+                <p class="text-[14.5px] sm:text-[15.5px] text-white/70 leading-relaxed max-w-lg">
+                  Aligning business goals, buyer insights, and regional UK market opportunities to map the right digital path forward.
+                </p>
+              </div>
+              <div class="h-px w-full bg-white/15 my-5"></div>
+              <div class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[13.5px] font-medium text-white/75">
+                <span>Digital strategy</span>
+                <span>Buyer journeys</span>
+                <span>Conversion strategy</span>
+                <span>Content roadmap</span>
+              </div>
             </div>
           </div>
 
-          <!-- Stage 3 -->
-          <div class="ab-proc-panel grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-step-panel="3">
-            <div class="lg:col-span-7 space-y-4">
-              <div class="flex items-center gap-3">
-                <span class="text-sm font-extrabold text-[#60A5FA]">03</span>
-                <span class="h-px w-8 bg-white/20"></span>
-                <span class="text-xs font-bold uppercase tracking-wider text-white/60">Foundation</span>
+          <!-- ROW 03: FOUNDATION (TEXT LEFT, ISOMETRIC DIAGRAM RIGHT) -->
+          <div class="ab-proc-row grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <p class="text-[12px] font-bold tracking-[0.14em] text-[#60A5FA]">03</p>
+              <h3 class="text-[30px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.1] text-white">Foundation</h3>
+              <div class="pt-2 space-y-2">
+                <p class="text-[16px] sm:text-[17px] font-bold text-white">Building from the ground up.</p>
+                <p class="text-[14.5px] sm:text-[15.5px] text-white/70 leading-relaxed max-w-lg">
+                  Shaping site structure, clear messaging, and seamless user experience that form a strong architectural foundation for visual design.
+                </p>
               </div>
-              <h3 class="text-[26px] sm:text-[34px] font-extrabold text-white leading-tight">Building from the ground up.</h3>
-              <p class="text-[15.5px] text-white/75 leading-relaxed max-w-xl">
-                Shaping page architecture, persuasive messaging, and user experience flows that establish an unshakeable foundation for design.
-              </p>
+              <div class="h-px w-full bg-white/15 my-5"></div>
+              <div class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[13.5px] font-medium text-white/75">
+                <span>Information architecture</span>
+                <span>Messaging &amp; value proposition</span>
+                <span>Wireframes &amp; user flows</span>
+                <span>Technical planning</span>
+              </div>
             </div>
-            <div class="lg:col-span-5 bg-white/[0.03] border border-white/10 rounded-2xl p-6 space-y-3">
-              <p class="text-xs font-bold uppercase tracking-wider text-[#60A5FA] mb-2">Stage Deliverables</p>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Information architecture</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Messaging &amp; value proposition</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Wireframes &amp; user flows</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Technical planning</div>
+            <div class="lg:col-span-6 flex items-center justify-center">
+              <svg class="ab-iso-svg w-full max-w-[360px] h-auto" viewBox="0 0 360 290" fill="none">
+                <polygon points="180,150 280,205 180,260 80,205" fill="#0058FF" fill-opacity="0.72" stroke="#60A5FA" stroke-width="1.2"/>
+                <polygon points="180,115 265,162 180,209 95,162" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                <polygon points="180,45 208,61 208,93 180,109 152,93 152,61" fill="#F8FAFC" stroke="#0058FF" stroke-width="1.2"/>
+                <polyline points="152,61 180,77 208,61" stroke="#0058FF" stroke-width="1.2"/><line x1="180" y1="77" x2="180" y2="109" stroke="#0058FF" stroke-width="1.2"/>
+                <line x1="180" y1="109" x2="180" y2="205" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              </svg>
             </div>
           </div>
 
-          <!-- Stage 4 -->
-          <div class="ab-proc-panel grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-step-panel="4">
-            <div class="lg:col-span-7 space-y-4">
-              <div class="flex items-center gap-3">
-                <span class="text-sm font-extrabold text-[#60A5FA]">04</span>
-                <span class="h-px w-8 bg-white/20"></span>
-                <span class="text-xs font-bold uppercase tracking-wider text-white/60">Creative execution</span>
-              </div>
-              <h3 class="text-[26px] sm:text-[34px] font-extrabold text-white leading-tight">Strategic thinking you can feel.</h3>
-              <p class="text-[15.5px] text-white/75 leading-relaxed max-w-xl">
-                Bringing your brand to life through bold visual design, smooth GSAP scroll interactions, and an unmistakable commercial point of view.
-              </p>
+          <!-- ROW 04: CREATIVE EXECUTION (ISOMETRIC DIAGRAM LEFT, TEXT RIGHT) -->
+          <div class="ab-proc-row grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-6 order-2 lg:order-1 flex items-center justify-center">
+              <svg class="ab-iso-svg w-full max-w-[360px] h-auto" viewBox="0 0 360 280" fill="none">
+                <polygon points="90,105 190,55 190,195 90,245" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+                <polygon points="120,120 220,70 220,210 120,260" fill="#0058FF" fill-opacity="0.28" stroke="#60A5FA" stroke-width="1.4"/>
+                <circle cx="170" cy="155" r="24" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/>
+                <polygon points="135,235 170,185 215,215" fill="#60A5FA" fill-opacity="0.78"/>
+                <polygon points="248,60 274,75 274,105 248,120 222,105 222,75" fill="#F8FAFC" stroke="#0058FF" stroke-width="1.2"/>
+                <polyline points="222,75 248,90 274,75" stroke="#0058FF" stroke-width="1.2"/>
+              </svg>
             </div>
-            <div class="lg:col-span-5 bg-white/[0.03] border border-white/10 rounded-2xl p-6 space-y-3">
-              <p class="text-xs font-bold uppercase tracking-wider text-[#60A5FA] mb-2">Stage Deliverables</p>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Creative direction</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Visual &amp; UI design</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Interaction &amp; motion</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span>Reusable design systems</div>
+            <div class="lg:col-span-6 order-1 lg:order-2 space-y-5">
+              <p class="text-[12px] font-bold tracking-[0.14em] text-[#60A5FA]">04</p>
+              <h3 class="text-[30px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.1] text-white">Creative execution</h3>
+              <div class="pt-2 space-y-2">
+                <p class="text-[16px] sm:text-[17px] font-bold text-white">Strategic thinking you can feel.</p>
+                <p class="text-[14.5px] sm:text-[15.5px] text-white/70 leading-relaxed max-w-lg">
+                  Bringing your brand to life through purposeful UI design, smooth ScrollTrigger interactions, and a distinct UK market presence.
+                </p>
+              </div>
+              <div class="h-px w-full bg-white/15 my-5"></div>
+              <div class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[13.5px] font-medium text-white/75">
+                <span>Creative direction</span>
+                <span>Visual &amp; UI design</span>
+                <span>Interaction &amp; motion</span>
+                <span>Design systems</span>
+              </div>
             </div>
           </div>
 
-          <!-- Stage 5 -->
-          <div class="ab-proc-panel grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-step-panel="5">
-            <div class="lg:col-span-7 space-y-4">
-              <div class="flex items-center gap-3">
-                <span class="text-sm font-extrabold text-[#4ADE80]">05</span>
-                <span class="h-px w-8 bg-white/20"></span>
-                <span class="text-xs font-bold uppercase tracking-wider text-white/60">Build &amp; launch</span>
+          <!-- ROW 05: BUILD & LAUNCH (TEXT LEFT, ISOMETRIC DIAGRAM RIGHT) -->
+          <div class="ab-proc-row grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <p class="text-[12px] font-bold tracking-[0.14em] text-[#60A5FA]">05</p>
+              <h3 class="text-[30px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.1] text-white">Build &amp; launch</h3>
+              <div class="pt-2 space-y-2">
+                <p class="text-[16px] sm:text-[17px] font-bold text-white">Bringing it all together.</p>
+                <p class="text-[14.5px] sm:text-[15.5px] text-white/70 leading-relaxed max-w-lg">
+                  Turning design into a high-performing custom, Shopify, or WordPress website through clean engineering, speed QA, and a confident launch.
+                </p>
               </div>
-              <h3 class="text-[26px] sm:text-[34px] font-extrabold text-white leading-tight">Bringing it all together.</h3>
-              <p class="text-[15.5px] text-white/75 leading-relaxed max-w-xl">
-                Turning approved design into a fast, secure production website through semantic engineering, WebP optimization, thorough QA, and confident launch support.
-              </p>
+              <div class="h-px w-full bg-white/15 my-5"></div>
+              <div class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[13.5px] font-medium text-white/75">
+                <span>Website development</span>
+                <span>CMS &amp; integrations</span>
+                <span>Quality assurance</span>
+                <span>Launch support</span>
+              </div>
             </div>
-            <div class="lg:col-span-5 bg-white/[0.03] border border-white/10 rounded-2xl p-6 space-y-3">
-              <p class="text-xs font-bold uppercase tracking-wider text-[#4ADE80] mb-2">Stage Deliverables</p>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#25D366]"></span>Custom web / Shopify / WordPress</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#25D366]"></span>CMS, CRM &amp; WhatsApp hooks</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#25D366]"></span>Full 375px–1440px QA</div>
-              <div class="flex items-center gap-3 text-[14.5px] font-semibold text-white/90"><span class="h-1.5 w-1.5 rounded-full bg-[#25D366]"></span>Hostinger security &amp; launch care</div>
+            <div class="lg:col-span-6 flex items-center justify-center">
+              <svg class="ab-iso-svg w-full max-w-[360px] h-auto" viewBox="0 0 360 280" fill="none">
+                <polygon points="180,175 265,220 180,265 95,220" fill="#0058FF" fill-opacity="0.72" stroke="#60A5FA" stroke-width="1.2"/>
+                <polygon points="180,105 215,125 215,165 180,185 145,165 145,125" fill="#F8FAFC" stroke="#0058FF" stroke-width="1.4"/>
+                <polyline points="145,125 180,145 215,125" stroke="#0058FF" stroke-width="1.2"/><line x1="180" y1="145" x2="180" y2="185" stroke="#0058FF" stroke-width="1.2"/>
+                <polygon points="180,35 245,70 180,105 115,70" fill="#3B82F6" fill-opacity="0.6" stroke="#93C5FD" stroke-width="1.2"/>
+              </svg>
             </div>
           </div>
+
+          <!-- ROW 06: GROWTH & OPTIMIZE (ISOMETRIC DIAGRAM LEFT, TEXT RIGHT) -->
+          <div class="ab-proc-row grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-6 order-2 lg:order-1 flex items-center justify-center">
+              <svg class="ab-iso-svg w-full max-w-[360px] h-auto" viewBox="0 0 360 280" fill="none">
+                <ellipse cx="180" cy="145" rx="135" ry="56" transform="rotate(-18 180 145)" stroke="rgba(255,255,255,0.38)" stroke-width="1.2" stroke-dasharray="5 5"/>
+                <polygon points="180,102 212,120 212,156 180,174 148,156 148,120" fill="#F8FAFC" stroke="#0058FF" stroke-width="1.4"/>
+                <polyline points="148,120 180,138 212,120" stroke="#0058FF" stroke-width="1.2"/><line x1="180" y1="138" x2="180" y2="174" stroke="#0058FF" stroke-width="1.2"/>
+                <circle cx="96" cy="95" r="4" fill="#60A5FA"/><circle cx="268" cy="186" r="4" fill="#60A5FA"/>
+              </svg>
+            </div>
+            <div class="lg:col-span-6 order-1 lg:order-2 space-y-5">
+              <p class="text-[12px] font-bold tracking-[0.14em] text-[#60A5FA]">06</p>
+              <h3 class="text-[30px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.1] text-white">Growth &amp; optimize</h3>
+              <div class="pt-2 space-y-2">
+                <p class="text-[16px] sm:text-[17px] font-bold text-white">Ongoing impact designed to scale.</p>
+                <p class="text-[14.5px] sm:text-[15.5px] text-white/70 leading-relaxed max-w-lg">
+                  Keeping your digital presence sharp, trusted, and visible across UK search results with regional SEO, Google reviews, and continuous improvement.
+                </p>
+              </div>
+              <div class="h-px w-full bg-white/15 my-5"></div>
+              <div class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[13.5px] font-medium text-white/75">
+                <span>Local UK SEO &amp; speed</span>
+                <span>Review acquisition</span>
+                <span>Analytics &amp; conversion</span>
+                <span>Security &amp; hosting care</span>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 05. ELEVATING BRANDS AT EVERY TOUCHPOINT (WHITE — TEXT ITEMS WITH DYNAMIC MEDIA PREVIEW) -->
-  <section id="capabilities" class="bg-white text-[#0B0C0D] py-20 sm:py-28 scroll-mt-24">
+  <!-- 04. ELEVATING BRANDS AT EVERY TOUCHPOINT (WARM WHITE — 2x3 CAPABILITIES + LAYERED PHOTO COLLAGE + VIEW SERVICES) -->
+  <section id="capabilities" class="bg-[#FAF9F7] text-[#0B0C0D] py-24 sm:py-32 scroll-mt-24">
     <div class="site-full-grid">
-      <div class="site-full-grid-inner">
-        <div class="flex flex-col lg:flex-row gap-12 xl:gap-16 items-start">
-          <!-- Left Sticky Visual & Title -->
-          <div class="w-full lg:w-[44%] lg:sticky lg:top-28 space-y-6">
-            <p class="text-[12.5px] font-bold text-[#0058FF] tracking-[0.08em]">// Capabilities</p>
-            <h2 class="text-[32px] sm:text-[44px] font-extrabold tracking-[-0.025em] leading-[1.08] text-[#0B0C0D]">
-              Elevating brands at <span class="ab-italic-accent">every</span> touchpoint
-            </h2>
+      <div class="site-full-grid-inner max-w-6xl mx-auto">
+        <div class="max-w-xl mb-14">
+          <h2 class="text-[34px] sm:text-[48px] lg:text-[52px] font-extrabold tracking-[-0.028em] leading-[1.06] text-[#0B0C0D]">
+            Elevating brands at<br/><em class="italic font-bold">every</em> touchpoint
+          </h2>
+        </div>
 
-            <div class="relative rounded-2xl overflow-hidden border border-gray-200 bg-[#F8FAFC] aspect-[16/10] shadow-md">
-              <img id="ab-touch-preview-img" src="assets/images/branding_showcase.webp" alt="Blackroc Agency digital discipline showcase" class="w-full h-full object-cover transition-opacity duration-300" loading="lazy" decoding="async"/>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <!-- Left 2x3 Unboxed Capabilities Grid -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10" id="ab-touch-list">
+            <div class="ab-touch-block is-active" data-img="assets/images/branding_showcase.webp">
+              <h3 class="text-[20px] font-bold text-[#0B0C0D]">Strategy</h3>
+              <div class="ab-touch-bar my-3 w-full"></div>
+              <p class="text-[14.5px] text-gray-600 leading-relaxed">Defining business goals, understanding audiences, and shaping a clear path to measurable results.</p>
             </div>
 
-            <div class="pt-1">
-              <a href="services" class="bk-pill-btn group relative inline-flex w-fit shrink-0 items-center overflow-hidden rounded-full py-0.5 pl-0.5 pr-5 font-bold transition-all duration-300 h-[44px] text-[13.5px] bg-[#0B0D14] text-white shadow-sm hover:shadow-md cursor-pointer">
-                <span aria-hidden="true" class="header-btn-bubble absolute left-0.5 top-0.5 bottom-0.5 rounded-full transition-[width] duration-500 ease-out group-hover:w-[calc(100%-0.25rem)] w-[38px] bg-[#0058FF]"></span>
-                <span class="relative z-10 flex items-center gap-2.5">
-                  <span class="flex shrink-0 items-center justify-center h-[38px] w-[38px] rounded-full">
-                    <svg class="h-3.5 w-3.5 transition-transform duration-500 ease-out group-hover:rotate-[45deg] text-white" fill="none" viewBox="0 0 22 22"><path d="M18.1408 1.52731L4.47269 20.1408" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.68933 3.58789L18.14 1.52731L20.2006 14.978" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-                  </span>
-                  <span class="pl-1 pr-0.5 transition-colors duration-300 text-white whitespace-nowrap normal-case">View services</span>
-                </span>
-              </a>
+            <div class="ab-touch-block" data-img="assets/imagevideos/everdry-manchester.webp">
+              <h3 class="text-[20px] font-bold text-[#0B0C0D]">Messaging</h3>
+              <div class="ab-touch-bar my-3 w-full"></div>
+              <p class="text-[14.5px] text-gray-600 leading-relaxed">Crafting clear, compelling content that tells your story, connects with buyers, and inspires action.</p>
+            </div>
+
+            <div class="ab-touch-block" data-img="assets/images/creative_services_showcase.webp">
+              <h3 class="text-[20px] font-bold text-[#0B0C0D]">Branding</h3>
+              <div class="ab-touch-bar my-3 w-full"></div>
+              <p class="text-[14.5px] text-gray-600 leading-relaxed">Creating distinctive brand identities that communicate value, build trust, and stand apart.</p>
+            </div>
+
+            <div class="ab-touch-block" data-img="assets/images/reputation_showcase.webp">
+              <h3 class="text-[20px] font-bold text-[#0B0C0D]">SEO &amp; AI Search</h3>
+              <div class="ab-touch-bar my-3 w-full"></div>
+              <p class="text-[14.5px] text-gray-600 leading-relaxed">Improving visibility across search engines and AI platforms to reach the UK buyers that matter.</p>
+            </div>
+
+            <div class="ab-touch-block" data-img="assets/images/website_dev_showcase.webp">
+              <h3 class="text-[20px] font-bold text-[#0B0C0D]">Websites</h3>
+              <div class="ab-touch-bar my-3 w-full"></div>
+              <p class="text-[14.5px] text-gray-600 leading-relaxed">Designing and developing high-performing websites that engage buyers, drive conversions, and grant full control.</p>
+            </div>
+
+            <div class="ab-touch-block" data-img="assets/imagevideos/ll-landscapes.webp">
+              <h3 class="text-[20px] font-bold text-[#0B0C0D]">Digital marketing</h3>
+              <div class="ab-touch-bar my-3 w-full"></div>
+              <p class="text-[14.5px] text-gray-600 leading-relaxed">Building targeted campaigns and review growth engines that expand awareness and generate qualified leads.</p>
             </div>
           </div>
 
-          <!-- Right 6 Interactive Discipline Rows -->
-          <div class="w-full lg:w-[56%] divide-y divide-gray-200 border-y border-gray-200" id="ab-touch-list">
-            <button type="button" class="ab-touch-row is-active w-full text-left py-6 px-4 sm:px-5 cursor-pointer focus:outline-none" data-img="assets/images/branding_showcase.webp">
-              <div class="flex items-center justify-between gap-4">
-                <h3 class="text-[20px] sm:text-[22px] font-bold text-[#0B0C0D]">Strategy</h3>
-                <span class="text-xs font-bold text-[#0058FF]">01 &rarr;</span>
+          <!-- Right Layered Studio Collage Card -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-md overflow-hidden aspect-[4/4.6] bg-[#1E293B] shadow-2xl p-8 sm:p-11 flex items-center justify-center">
+              <img src="assets/images/industry_05_professional_services.webp" alt="Blackroc Agency studio desk environment" class="absolute inset-0 w-full h-full object-cover opacity-85" loading="lazy" decoding="async"/>
+              <div aria-hidden="true" class="absolute inset-0 bg-[#0B0D14]/25"></div>
+              <div class="relative z-10 w-full aspect-[4/3.6] bg-white rounded-sm overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)] p-2">
+                <img id="ab-touch-preview-img" src="assets/images/branding_showcase.webp" alt="Blackroc capability showcase" class="w-full h-full object-cover transition-opacity duration-300" loading="lazy" decoding="async"/>
               </div>
-              <p class="mt-2 text-[14.5px] sm:text-[15px] text-gray-600 leading-relaxed">Defining business goals, understanding audiences, and shaping a clear path to measurable results.</p>
-            </button>
-
-            <button type="button" class="ab-touch-row w-full text-left py-6 px-4 sm:px-5 cursor-pointer focus:outline-none" data-img="assets/imagevideos/everdry-manchester.webp">
-              <div class="flex items-center justify-between gap-4">
-                <h3 class="text-[20px] sm:text-[22px] font-bold text-[#0B0C0D]">Messaging</h3>
-                <span class="text-xs font-bold text-gray-400">02 &rarr;</span>
-              </div>
-              <p class="mt-2 text-[14.5px] sm:text-[15px] text-gray-600 leading-relaxed">Crafting clear, compelling content that tells your story, connects with buyers, and inspires action.</p>
-            </button>
-
-            <button type="button" class="ab-touch-row w-full text-left py-6 px-4 sm:px-5 cursor-pointer focus:outline-none" data-img="assets/images/creative_services_showcase.webp">
-              <div class="flex items-center justify-between gap-4">
-                <h3 class="text-[20px] sm:text-[22px] font-bold text-[#0B0C0D]">Branding</h3>
-                <span class="text-xs font-bold text-gray-400">03 &rarr;</span>
-              </div>
-              <p class="mt-2 text-[14.5px] sm:text-[15px] text-gray-600 leading-relaxed">Creating distinctive brand identities that communicate value, build trust, and stand apart.</p>
-            </button>
-
-            <button type="button" class="ab-touch-row w-full text-left py-6 px-4 sm:px-5 cursor-pointer focus:outline-none" data-img="assets/images/reputation_showcase.webp">
-              <div class="flex items-center justify-between gap-4">
-                <h3 class="text-[20px] sm:text-[22px] font-bold text-[#0B0C0D]">SEO &amp; AI Search</h3>
-                <span class="text-xs font-bold text-gray-400">04 &rarr;</span>
-              </div>
-              <p class="mt-2 text-[14.5px] sm:text-[15px] text-gray-600 leading-relaxed">Improving visibility across search engines and modern AI discovery platforms to reach the UK buyers that matter.</p>
-            </button>
-
-            <button type="button" class="ab-touch-row w-full text-left py-6 px-4 sm:px-5 cursor-pointer focus:outline-none" data-img="assets/images/website_dev_showcase.webp">
-              <div class="flex items-center justify-between gap-4">
-                <h3 class="text-[20px] sm:text-[22px] font-bold text-[#0B0C0D]">Websites</h3>
-                <span class="text-xs font-bold text-gray-400">05 &rarr;</span>
-              </div>
-              <p class="mt-2 text-[14.5px] sm:text-[15px] text-gray-600 leading-relaxed">Designing and developing high-performing custom, WordPress, and Shopify websites that drive conversions and full client control.</p>
-            </button>
-
-            <button type="button" class="ab-touch-row w-full text-left py-6 px-4 sm:px-5 cursor-pointer focus:outline-none" data-img="assets/imagevideos/ll-landscapes.webp">
-              <div class="flex items-center justify-between gap-4">
-                <h3 class="text-[20px] sm:text-[22px] font-bold text-[#0B0C0D]">Digital marketing</h3>
-                <span class="text-xs font-bold text-gray-400">06 &rarr;</span>
-              </div>
-              <p class="mt-2 text-[14.5px] sm:text-[15px] text-gray-600 leading-relaxed">Building targeted review growth, social creative, and regional lead campaigns that expand enquiries and long-term authority.</p>
-            </button>
+            </div>
           </div>
+        </div>
+
+        <!-- Centered Dark Pill Button directly matching reference -->
+        <div class="mt-14 sm:mt-16 flex justify-center">
+          <a href="services" class="inline-flex items-center justify-center px-7 h-[46px] rounded-full bg-[#1C1A24] hover:bg-[#0058FF] text-white text-[13.5px] font-bold transition-colors shadow-md">
+            View services
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 06. LEADERSHIP SHAPING WHAT'S NEXT (DARK OBSIDIAN CANVAS + 6 CRISP TEAM CARDS) -->
-  <section id="team" class="relative bg-[#07090F] text-white py-20 sm:py-28 border-y border-white/10 overflow-hidden scroll-mt-24">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(ellipse 65% 70% at 50% 0%, rgba(0, 88, 255, 0.2) 0%, transparent 65%);"></div>
+  <!-- 05. LEADERSHIP SHAPING WHAT'S NEXT (DEEP OBSIDIAN DARK + GLOBE + 6 STUDIO TEAM CARDS) -->
+  <section id="team" class="relative text-white py-24 sm:py-32 border-y border-white/10 overflow-hidden scroll-mt-24" style="background: linear-gradient(180deg, #07090F 0%, #0D1426 60%, #121C36 100%);">
     <div class="site-full-grid relative z-10">
-      <div class="site-full-grid-inner">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <div class="max-w-2xl space-y-3">
-            <div class="inline-flex items-center gap-2 text-xs font-bold text-[#60A5FA]">
-              <svg class="h-4 w-4 ab-globe-spin" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-              <span>// Studio Leadership</span>
-            </div>
-            <h2 class="text-[32px] sm:text-[46px] font-extrabold tracking-[-0.025em] leading-[1.1] text-white">
-              Leadership <span class="ab-italic-accent-light">shaping</span> what&rsquo;s next
-            </h2>
+      <div class="site-full-grid-inner max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 sm:mb-16 space-y-4">
+          <div class="inline-flex justify-center">
+            <svg class="h-9 w-9 text-[#60A5FA] ab-globe-spin" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
           </div>
-          <a href="contact" class="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-[#0B0C0D] hover:bg-[#0058FF] hover:text-white text-xs font-bold transition-colors shrink-0 w-fit">Speak with our team &rarr;</a>
+          <h2 class="text-[36px] sm:text-[50px] lg:text-[56px] font-extrabold tracking-[-0.03em] leading-[1.08] text-white">
+            Leadership<br/><em class="italic font-bold text-[#60A5FA]">shaping</em> what&rsquo;s next
+          </h2>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 xl:gap-5">
-          <article class="group rounded-2xl bg-white border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.28)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
+          <article class="group rounded-xl bg-white border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.3)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
             <div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#0044CC]">
               <img src="assets/images/Our-teams/muhammad-anees.webp" alt="Muhammad Anees — Development Lead at Blackroc Agency" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async"/>
             </div>
@@ -1040,7 +989,7 @@
             </div>
           </article>
 
-          <article class="group rounded-2xl bg-white border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.28)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
+          <article class="group rounded-xl bg-white border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.3)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
             <div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#0044CC]">
               <img src="assets/images/Our-teams/sami-sattar.webp" alt="Sami Sattar — CEO at Blackroc Agency" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async"/>
             </div>
@@ -1053,7 +1002,7 @@
             </div>
           </article>
 
-          <article class="group rounded-2xl bg-white border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.28)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
+          <article class="group rounded-xl bg-white border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.3)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
             <div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#0044CC]">
               <img src="assets/images/Our-teams/abdul-wahab.webp" alt="Abdul Wahab — Project Manager at Blackroc Agency" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async"/>
             </div>
@@ -1066,7 +1015,7 @@
             </div>
           </article>
 
-          <article class="group rounded-2xl bg-white border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.28)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
+          <article class="group rounded-xl bg-white border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.3)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
             <div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#0044CC]">
               <img src="assets/images/Our-teams/emily-carter.webp" alt="Emily Carter — Marketing Manager at Blackroc Agency" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async"/>
             </div>
@@ -1079,7 +1028,7 @@
             </div>
           </article>
 
-          <article class="group rounded-2xl bg-white border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.28)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
+          <article class="group rounded-xl bg-white border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.3)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
             <div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#0044CC]">
               <img src="assets/images/Our-teams/olivia-bennett.webp" alt="Olivia Bennett — Customer Relations Manager at Blackroc Agency" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async"/>
             </div>
@@ -1092,7 +1041,7 @@
             </div>
           </article>
 
-          <article class="group rounded-2xl bg-white border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.28)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
+          <article class="group rounded-xl bg-white border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.3)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
             <div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#0044CC]">
               <img src="assets/images/Our-teams/john-matthews.webp" alt="John Matthews — Technical Manager at Blackroc Agency" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async"/>
             </div>
@@ -1109,156 +1058,87 @@
     </div>
   </section>
 
-  <!-- 07. CAREERS & STUDIO CULTURE (LIGHT SLATE WITH ROLE ROWS) -->
-  <section id="careers" class="relative bg-[#F8FAFC] text-[#0B0C0D] py-20 sm:py-24 border-b border-gray-200 overflow-hidden scroll-mt-24">
-    <div class="site-full-grid relative z-10">
-      <div class="site-full-grid-inner">
-        <div class="flex flex-col lg:flex-row gap-12 items-start">
-          <div class="w-full lg:w-[44%] space-y-4">
-            <p class="text-[12.5px] font-bold text-[#0058FF] tracking-[0.08em]">// Careers &amp; Studio Culture</p>
-            <h2 class="text-[32px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.1]">Careers</h2>
-            <p class="text-[16px] sm:text-[17px] text-gray-600 leading-relaxed max-w-md">
-              Build with curiosity and high craft. Join our collaborative Preston &amp; UK creative team shaping standout brands, digital commerce, and modern web experiences.
-            </p>
-            <div class="pt-2">
-              <a href="contact" class="inline-flex items-center gap-2 text-sm font-bold text-[#0058FF] hover:underline">Send portfolio or CV &rarr;</a>
-            </div>
-          </div>
+  <!-- 06 & 07. FULL-WIDTH FAQS + CLOSING STATEMENT CTA (SOFT LIGHT ATMOSPHERE MATCHING SCREENSHOT) -->
+  <div class="ab-bottom-atmosphere text-[#0B0C0D] relative overflow-hidden">
+    <!-- FAQs Full-Width Rows -->
+    <section id="about-faqs" class="py-20 sm:py-28 scroll-mt-24 relative z-10">
+      <div class="site-full-grid">
+        <div class="site-full-grid-inner max-w-6xl mx-auto">
+          <h2 class="text-[34px] sm:text-[46px] font-extrabold tracking-[-0.025em] leading-[1.1] text-[#0B0C0D] mb-10 sm:mb-12">FAQs</h2>
 
-          <div class="w-full lg:w-[56%] divide-y divide-gray-200 border-y border-gray-200 bg-white rounded-2xl px-6 sm:px-8 shadow-2xs">
-            <a href="contact" class="group flex items-center justify-between py-5 hover:pl-2 transition-all">
-              <div>
-                <h3 class="text-[17px] sm:text-[18px] font-bold text-[#0B0C0D] group-hover:text-[#0058FF] transition-colors">Senior UI / Web Designer</h3>
-                <p class="text-xs text-gray-500 mt-0.5">Preston / Hybrid UK &bull; Full-Time</p>
-              </div>
-              <span class="text-sm font-bold text-gray-400 group-hover:text-[#0058FF] transition-colors">&rarr;</span>
-            </a>
-
-            <a href="contact" class="group flex items-center justify-between py-5 hover:pl-2 transition-all">
-              <div>
-                <h3 class="text-[17px] sm:text-[18px] font-bold text-[#0B0C0D] group-hover:text-[#0058FF] transition-colors">Frontend &amp; Shopify Developer</h3>
-                <p class="text-xs text-gray-500 mt-0.5">Preston / Remote UK &bull; Full-Time</p>
-              </div>
-              <span class="text-sm font-bold text-gray-400 group-hover:text-[#0058FF] transition-colors">&rarr;</span>
-            </a>
-
-            <a href="contact" class="group flex items-center justify-between py-5 hover:pl-2 transition-all">
-              <div>
-                <h3 class="text-[17px] sm:text-[18px] font-bold text-[#0B0C0D] group-hover:text-[#0058FF] transition-colors">SEO &amp; Growth Strategist</h3>
-                <p class="text-xs text-gray-500 mt-0.5">Preston / Hybrid UK &bull; Full-Time</p>
-              </div>
-              <span class="text-sm font-bold text-gray-400 group-hover:text-[#0058FF] transition-colors">&rarr;</span>
-            </a>
-
-            <a href="contact" class="group flex items-center justify-between py-5 hover:pl-2 transition-all">
-              <div>
-                <h3 class="text-[17px] sm:text-[18px] font-bold text-[#0B0C0D] group-hover:text-[#0058FF] transition-colors">Freelance Brand &amp; Motion Designer</h3>
-                <p class="text-xs text-gray-500 mt-0.5">UK Remote &bull; Contract / Collaborative</p>
-              </div>
-              <span class="text-sm font-bold text-gray-400 group-hover:text-[#0058FF] transition-colors">&rarr;</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 08. FAQS ACCORDION SECTION (WHITE) -->
-  <section id="about-faqs" class="bg-white text-[#0B0C0D] py-20 sm:py-28 scroll-mt-24">
-    <div class="site-full-grid">
-      <div class="site-full-grid-inner">
-        <div class="flex flex-col lg:flex-row gap-12 xl:gap-16 items-start">
-          <div class="w-full lg:w-[36%] lg:sticky lg:top-28 space-y-4">
-            <p class="text-[12.5px] font-bold text-[#0058FF] tracking-[0.08em]">// Clarity upfront</p>
-            <h2 class="text-[32px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.1] text-[#0B0C0D]">FAQs</h2>
-            <p class="text-[15px] text-gray-600 leading-relaxed">
-              Straight answers on how our Preston studio collaborates, prices deliverables cleanly, and drives measurable client growth.
-            </p>
-            <a href="faq" class="inline-flex items-center gap-2 text-xs font-bold text-[#0058FF] hover:underline">View all FAQs &rarr;</a>
-          </div>
-
-          <div class="w-full lg:w-[64%] divide-y divide-gray-200 border-y border-gray-200" id="ab-faq-list">
-            <div class="py-5 sm:py-6">
-              <button type="button" class="ab-faq-btn w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="true">
-                <span class="text-[18px] sm:text-[20px] font-bold text-[#0B0C0D]">How are you different from other digital agencies?</span>
-                <span class="ab-faq-plus text-2xl font-light text-gray-500 shrink-0 leading-none">+</span>
+          <div class="divide-y divide-gray-300/80 border-y border-gray-300/80" id="ab-faq-list">
+            <div class="py-6 sm:py-7">
+              <button type="button" class="ab-faq-btn w-full flex items-center justify-between gap-6 text-left cursor-pointer focus:outline-none" aria-expanded="false">
+                <span class="text-[18px] sm:text-[21px] font-bold text-[#0B0C0D]">How are you different from other digital agencies?</span>
+                <span class="ab-faq-plus text-2xl font-light text-gray-600 shrink-0 leading-none">+</span>
               </button>
-              <div class="ab-faq-ans mt-3.5 text-[15px] text-gray-600 leading-relaxed space-y-2">
+              <div class="ab-faq-ans hidden mt-4 text-[15px] sm:text-[16px] text-gray-700 leading-relaxed max-w-3xl space-y-2">
                 <p class="font-bold text-[#0B0C0D]">Big on strategy, serious about craft, and hands-on from start to finish.</p>
-                <p>Our senior team doesn&rsquo;t disappear after onboarding. We stay close to the work, challenge assumptions, and sweat the details&mdash;from brand storytelling right down to Core Web Vitals and conversion tracking.</p>
+                <p>Our senior team doesn&rsquo;t disappear. We stay close to work, challenge assumptions, and put real care into every detail so great websites win trust immediately.</p>
               </div>
             </div>
 
-            <div class="py-5 sm:py-6">
-              <button type="button" class="ab-faq-btn w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="false">
-                <span class="text-[18px] sm:text-[20px] font-bold text-[#0B0C0D]">How do you turn websites into measurable business results?</span>
-                <span class="ab-faq-plus text-2xl font-light text-gray-500 shrink-0 leading-none">+</span>
+            <div class="py-6 sm:py-7">
+              <button type="button" class="ab-faq-btn w-full flex items-center justify-between gap-6 text-left cursor-pointer focus:outline-none" aria-expanded="false">
+                <span class="text-[18px] sm:text-[21px] font-bold text-[#0B0C0D]">How do you turn websites into measurable business results?</span>
+                <span class="ab-faq-plus text-2xl font-light text-gray-600 shrink-0 leading-none">+</span>
               </button>
-              <div class="ab-faq-ans hidden mt-3.5 text-[15px] text-gray-600 leading-relaxed space-y-2">
+              <div class="ab-faq-ans hidden mt-4 text-[15px] sm:text-[16px] text-gray-700 leading-relaxed max-w-3xl space-y-2">
                 <p class="font-bold text-[#0B0C0D]">A beautiful website means little if it doesn&rsquo;t move your business forward.</p>
-                <p>We start by defining commercial goals upfront, then engineer every hierarchy, call-to-action, Schema tag, and Google review signal to earn trust quickly and generate qualified enquiries.</p>
+                <p>We start by defining commercial goals upfront, then structure every funnel, Schema signal, and regional CTA around qualified buyer enquiries.</p>
               </div>
             </div>
 
-            <div class="py-5 sm:py-6">
-              <button type="button" class="ab-faq-btn w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="false">
-                <span class="text-[18px] sm:text-[20px] font-bold text-[#0B0C0D]">How do you make complex service offerings easier to understand?</span>
-                <span class="ab-faq-plus text-2xl font-light text-gray-500 shrink-0 leading-none">+</span>
+            <div class="py-6 sm:py-7">
+              <button type="button" class="ab-faq-btn w-full flex items-center justify-between gap-6 text-left cursor-pointer focus:outline-none" aria-expanded="false">
+                <span class="text-[18px] sm:text-[21px] font-bold text-[#0B0C0D]">How do you make complex service offerings easier to understand?</span>
+                <span class="ab-faq-plus text-2xl font-light text-gray-600 shrink-0 leading-none">+</span>
               </button>
-              <div class="ab-faq-ans hidden mt-3.5 text-[15px] text-gray-600 leading-relaxed space-y-2">
-                <p class="font-bold text-[#0B0C0D]">Clear positioning beats industry jargon every single time.</p>
-                <p>We interview your team, distill what makes customers actually choose you across Preston and the UK, and structure interactive UX flows so buyers understand your value in seconds.</p>
+              <div class="ab-faq-ans hidden mt-4 text-[15px] sm:text-[16px] text-gray-700 leading-relaxed max-w-3xl space-y-2">
+                <p class="font-bold text-[#0B0C0D]">The best brand stories clear away noise and technical jargon.</p>
+                <p>We uncover why UK clients actually choose you across construction, retail, clinics, or enterprise&mdash;making your value unmistakable in seconds.</p>
               </div>
             </div>
 
-            <div class="py-5 sm:py-6">
-              <button type="button" class="ab-faq-btn w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="false">
-                <span class="text-[18px] sm:text-[20px] font-bold text-[#0B0C0D]">How do you balance distinctive design with fast loading &amp; SEO?</span>
-                <span class="ab-faq-plus text-2xl font-light text-gray-500 shrink-0 leading-none">+</span>
+            <div class="py-6 sm:py-7">
+              <button type="button" class="ab-faq-btn w-full flex items-center justify-between gap-6 text-left cursor-pointer focus:outline-none" aria-expanded="false">
+                <span class="text-[18px] sm:text-[21px] font-bold text-[#0B0C0D]">How do you balance distinctive design with performance?</span>
+                <span class="ab-faq-plus text-2xl font-light text-gray-600 shrink-0 leading-none">+</span>
               </button>
-              <div class="ab-faq-ans hidden mt-3.5 text-[15px] text-gray-600 leading-relaxed space-y-2">
-                <p class="font-bold text-[#0B0C0D]">Thoughtful craft and technical speed belong together.</p>
-                <p>We use next-gen WebP media, lightweight semantic markup, hardware-accelerated GSAP animations, and clean server caching so visual polish never slows mobile buyers down.</p>
+              <div class="ab-faq-ans hidden mt-4 text-[15px] sm:text-[16px] text-gray-700 leading-relaxed max-w-3xl space-y-2">
+                <p class="font-bold text-[#0B0C0D]">Great design creates a feeling before it asks for a click.</p>
+                <p>Clean semantic code, next-gen WebP optimization, fast mobile loading, and GSAP motion ensure standout visual craft boosts conversion speed rather than slowing it down.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 09. READY TO MOVE YOUR BUSINESS FORWARD CTA (FULL-BLEED OBSIDIAN STATEMENT) -->
-  <section id="timeline" class="relative bg-[#07090F] text-white py-24 sm:py-32 border-t border-white/10 overflow-hidden scroll-mt-24">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(ellipse 68% 85% at 50% 50%, rgba(0, 88, 255, 0.25) 0%, rgba(0, 88, 255, 0.05) 55%, transparent 100%);"></div>
-    <div class="site-full-grid relative z-10 text-center">
-      <div class="site-full-grid-inner max-w-4xl mx-auto">
-        <p class="text-[12.5px] font-bold text-[#60A5FA] tracking-[0.08em] mb-5">13 Carr Street, Preston, PR1 4HR &bull; Mon&ndash;Fri 9AM&ndash;6PM</p>
-        <h2 class="text-[36px] sm:text-[54px] lg:text-[64px] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
-          Ready to move your business <span class="text-white/40 font-normal">&mdash;</span> <span class="ab-hero-gradient-text">forward</span>
-        </h2>
+    <!-- Closing CTA Banner matching reference -->
+    <section id="timeline" class="py-24 sm:py-36 relative z-10 text-center scroll-mt-24 overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <svg class="w-[780px] max-w-none h-auto opacity-55" viewBox="0 0 800 320" fill="none">
+          <ellipse cx="400" cy="160" rx="340" ry="125" transform="rotate(-12 400 160)" stroke="#0058FF" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="4 4"/>
+        </svg>
+      </div>
 
-        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <a href="start-a-project" class="bk-pill-btn group relative inline-flex w-fit shrink-0 items-center overflow-hidden rounded-full py-0.5 pl-0.5 pr-6 font-bold transition-all duration-300 h-[48px] text-[14.5px] bg-white text-[#0B0C0D] shadow-lg hover:shadow-[#0058FF]/30 border border-white/20 cursor-pointer">
-            <span aria-hidden="true" class="header-btn-bubble absolute left-0.5 top-0.5 bottom-0.5 rounded-full transition-[width] duration-500 ease-out group-hover:w-[calc(100%-0.25rem)] w-[42px] bg-[#0058FF]"></span>
-            <span class="relative z-10 flex items-center gap-2.5">
-              <span class="flex shrink-0 items-center justify-center h-[42px] w-[42px] rounded-full">
-                <svg class="h-3.5 w-3.5 transition-transform duration-500 ease-out group-hover:rotate-[45deg] text-white" fill="none" viewBox="0 0 22 22"><path d="M18.1408 1.52731L4.47269 20.1408" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.68933 3.58789L18.14 1.52731L20.2006 14.978" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-              </span>
-              <span class="pl-1 pr-0.5 transition-colors duration-300 text-[#0B0C0D] group-hover:text-white whitespace-nowrap">Become a client</span>
-            </span>
-          </a>
+      <div class="site-full-grid relative z-10">
+        <div class="site-full-grid-inner max-w-4xl mx-auto">
+          <h2 class="text-[36px] sm:text-[54px] lg:text-[68px] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#0B0C0D]">
+            <span class="block">Ready to move</span>
+            <span class="block mt-1">your business <span class="text-gray-400 font-light mx-1 sm:mx-2">&mdash;</span> forward</span>
+          </h2>
 
-          <a href="contact" class="px-6 h-[48px] rounded-full border border-white/25 text-white text-[14px] font-bold hover:border-white hover:bg-white/10 transition-colors inline-flex items-center">Contact studio</a>
-        </div>
-
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] font-semibold text-white/60">
-          <a href="tel:+447337135036" class="hover:text-white transition-colors">+44 7337 135036</a>
-          <span>&bull;</span>
-          <a href="mailto:info@blackrocagency.co.uk" class="hover:text-white transition-colors">info@blackrocagency.co.uk</a>
+          <div class="mt-10 flex justify-center">
+            <a href="start-a-project" class="inline-flex items-center justify-center px-8 h-[48px] rounded-full bg-[#1C1A24] hover:bg-[#0058FF] text-white text-[14px] font-bold transition-colors shadow-lg">
+              Become a client
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
   <footer
     class="w-full flex flex-col font-['Manrope',sans-serif] bg-black text-white border-t border-white/15 relative overflow-x-clip"
@@ -1476,32 +1356,14 @@
   <script defer="" src="js/main.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      // 1. Section 4: 5-Stage Process Interactive Tabs
-      const procTabs = document.querySelectorAll(".ab-proc-tab");
-      const procPanels = document.querySelectorAll(".ab-proc-panel");
-      procTabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          const step = tab.getAttribute("data-step");
-          procTabs.forEach(function (t) {
-            t.classList.remove("is-active");
-            t.setAttribute("aria-selected", "false");
-          });
-          tab.classList.add("is-active");
-          tab.setAttribute("aria-selected", "true");
-          procPanels.forEach(function (panel) {
-            panel.classList.toggle("is-active", panel.getAttribute("data-step-panel") === step);
-          });
-        });
-      });
-
-      // 2. Section 5: Elevating Brands 6-Row Touchpoint Hover/Click Media Switcher
-      const touchRows = document.querySelectorAll("#ab-touch-list .ab-touch-row");
+      // 1. Section 4: Elevating Brands 2x3 Interactive Hover/Click Media Switcher
+      const touchBlocks = document.querySelectorAll("#ab-touch-list .ab-touch-block");
       const touchImg = document.getElementById("ab-touch-preview-img");
-      function activateTouchRow(row) {
-        if (!row) return;
-        touchRows.forEach(function (r) { r.classList.remove("is-active"); });
-        row.classList.add("is-active");
-        const nextSrc = row.getAttribute("data-img");
+      function activateTouchBlock(block) {
+        if (!block) return;
+        touchBlocks.forEach(function (b) { b.classList.remove("is-active"); });
+        block.classList.add("is-active");
+        const nextSrc = block.getAttribute("data-img");
         if (touchImg && nextSrc && touchImg.getAttribute("src") !== nextSrc) {
           touchImg.style.opacity = "0.25";
           setTimeout(function () {
@@ -1510,12 +1372,12 @@
           }, 140);
         }
       }
-      touchRows.forEach(function (row) {
-        row.addEventListener("click", function () { activateTouchRow(row); });
-        row.addEventListener("mouseenter", function () { activateTouchRow(row); });
+      touchBlocks.forEach(function (block) {
+        block.addEventListener("click", function () { activateTouchBlock(block); });
+        block.addEventListener("mouseenter", function () { activateTouchBlock(block); });
       });
 
-      // 3. Section 8: FAQ Accordion Toggle
+      // 2. Section 6: Full-Width FAQ Accordion Toggle
       const faqBtns = document.querySelectorAll("#ab-faq-list .ab-faq-btn");
       faqBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -1533,35 +1395,21 @@
         });
       });
 
-      // 4. GSAP ScrollTrigger Animations for About Page Counters & Subtle Marquee Depth
+      // 3. GSAP ScrollTrigger Reveals on Alternating Process Rows & Isometric SVGs
       if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") return;
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const gsap = window.gsap;
       const ScrollTrigger = window.ScrollTrigger;
       gsap.registerPlugin(ScrollTrigger);
 
-      document.querySelectorAll("#story .ab-story-counter").forEach(function (el) {
-        const raw = el.textContent.trim();
-        const m = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
-        if (!m) return;
-        const target = parseFloat(m[1]);
-        const suffix = m[2] || "";
-        const dec = m[1].includes(".") ? 1 : 0;
-        const obj = { val: 0 };
-        ScrollTrigger.create({
-          trigger: el,
-          start: "top 92%",
-          once: true,
-          onEnter: function () {
-            gsap.to(obj, {
-              val: target,
-              duration: 1.25,
-              ease: "power2.out",
-              onUpdate: function () {
-                el.textContent = (dec ? obj.val.toFixed(1) : Math.round(obj.val)) + suffix;
-              }
-            });
-          }
+      gsap.utils.toArray(".ab-proc-row").forEach(function (row) {
+        gsap.from(row, {
+          y: 44,
+          opacity: 0,
+          duration: 0.85,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: row, start: "top 88%", once: true }
         });
       });
     });
