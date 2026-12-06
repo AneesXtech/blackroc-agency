@@ -32,6 +32,106 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="css/style.css" rel="stylesheet"/>
+<style>
+  /* Scoped Styles for Brand-New About Us Page */
+  .ab-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .ab-hero-gradient-text {
+    background: linear-gradient(120deg, #ffffff 0%, #dbeafe 42%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .ab-ticker-wrap {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .ab-ticker-track {
+    display: flex;
+    width: max-content;
+    gap: 2.5rem;
+    animation: abTickerScroll 34s linear infinite;
+  }
+  .ab-ticker-wrap:hover .ab-ticker-track {
+    animation-play-state: paused;
+  }
+  @keyframes abTickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ab-pillar-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .ab-pillar-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0058FF, #38BDF8);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ab-pillar-card:hover::before {
+    transform: scaleX(1);
+  }
+  .ab-pillar-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.08);
+    border-color: rgba(0, 88, 255, 0.45);
+  }
+  .ab-process-card {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background-color 0.35s ease;
+  }
+  .ab-process-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 88, 255, 0.55);
+    background-color: #111624;
+  }
+  .ab-anchor-pill {
+    transition: all 0.25s ease;
+  }
+  .ab-anchor-pill:hover {
+    background-color: rgba(0, 88, 255, 0.18);
+    border-color: rgba(0, 88, 255, 0.6);
+    color: #ffffff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ab-ticker-track { animation: none; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About Blackroc Agency",
+  "url": "https://blackrocagency.co.uk/about",
+  "description": "Preston-based branding, web development, Shopify Plus, SEO & digital marketing agency.",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "Blackroc Agency",
+    "url": "https://blackrocagency.co.uk/",
+    "telephone": "+44 7337 135036",
+    "email": "info@blackrocagency.co.uk",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "13 Carr Street",
+      "addressLocality": "Preston",
+      "postalCode": "PR1 4HR",
+      "addressCountry": "GB"
+    }
+  }
+}
+</script>
 </head>
 <body class="bg-black text-white antialiased selection:bg-[#0058FF] selection:text-white overflow-x-clip">
 <header class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-transparent border-b border-white/15" id="main-header">
@@ -286,43 +386,138 @@
 </div>
 
 <main class="relative z-10 w-full overflow-x-clip">
-  <!-- SHORT HERO -->
-  <section class="relative bg-[#07090F] pt-32 pb-16 sm:pt-36 sm:pb-20 border-b border-white/10 overflow-hidden">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(ellipse 65% 80% at 50% 0%, rgba(0, 88, 255, 0.24) 0%, rgba(0, 88, 255, 0.05) 55%, transparent 100%);"></div>
-    <div class="site-full-grid relative z-10 text-center">
-      <div class="site-full-grid-inner max-w-3xl mx-auto">
-        <nav aria-label="Breadcrumb" class="inline-flex items-center gap-2 text-[12.5px] font-semibold text-white/60 mb-4">
-          <a href="./" class="hover:text-white transition-colors">Home</a>
-          <span>&rsaquo;</span>
-          <span class="text-[#0058FF]">About us</span>
-        </nav>
-        <h1 class="text-[36px] sm:text-[48px] lg:text-[54px] font-bold tracking-[-0.025em] leading-[1.1] text-white">
-          Branding, creative design, digital marketing &amp; bespoke web growth
-        </h1>
-        <p class="mt-4 text-[15px] sm:text-[16px] text-white/75 leading-relaxed max-w-2xl mx-auto">
-          From our Preston studio at 13 Carr Street, PR1 4HR, Blackroc Agency unites visual brand strategy, social media creative, commercial video, local SEO reputation growth, and high-converting digital builds.
-        </p>
-</div>
+  <!-- 01. FLAGSHIP EDITORIAL STUDIO HERO (OBSIDIAN + VISUAL BENTO + CAPABILITY TICKER) -->
+  <section class="relative bg-[#07090F] pt-32 pb-10 sm:pt-36 sm:pb-12 border-b border-white/10 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 ab-grid-pattern opacity-70"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(ellipse 68% 72% at 62% 10%, rgba(0, 88, 255, 0.28) 0%, rgba(0, 88, 255, 0.07) 52%, transparent 100%);"></div>
+
+    <div class="site-full-grid relative z-10">
+      <div class="site-full-grid-inner">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center pb-10 sm:pb-12">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <nav aria-label="Breadcrumb" class="inline-flex items-center gap-2 text-[12.5px] font-semibold text-white/60">
+                <a href="./" class="hover:text-white transition-colors">Home</a>
+                <span>&rsaquo;</span>
+                <span class="text-[#0058FF]">About us</span>
+              </nav>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11.5px] font-semibold text-white/85">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#25D366] shadow-[0_0_8px_#25D366]"></span>
+                Preston Studio • PR1 4HR, UK
+              </span>
+            </div>
+
+            <h1 class="text-[36px] sm:text-[48px] xl:text-[56px] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
+              One UK creative &amp; web studio built to <span class="ab-hero-gradient-text">elevate ambitious brands.</span>
+            </h1>
+
+            <p class="text-[15.5px] sm:text-[17px] text-white/75 leading-relaxed max-w-2xl">
+              From our headquarters at <strong class="text-white font-semibold">13 Carr Street, Preston</strong>, Blackroc Agency combines sharp brand identity, high-converting Shopify &amp; custom websites, commercial video, and Google reputation growth under a single accountable team.
+            </p>
+
+            <div class="pt-1 flex flex-wrap items-center gap-4">
+              <a href="start-a-project" class="bk-pill-btn group relative inline-flex w-fit shrink-0 items-center overflow-hidden rounded-full py-0.5 pl-0.5 pr-5 font-bold transition-all duration-300 h-[46px] text-[14px] bg-white text-[#0B0C0D] shadow-lg hover:shadow-[#0058FF]/30 border border-white/20 cursor-pointer">
+                <span aria-hidden="true" class="header-btn-bubble absolute left-0.5 top-0.5 bottom-0.5 rounded-full transition-[width] duration-500 ease-out group-hover:w-[calc(100%-0.25rem)] w-[40px] bg-[#0058FF]"></span>
+                <span class="relative z-10 flex items-center gap-2.5">
+                  <span class="flex shrink-0 items-center justify-center h-[40px] w-[40px] rounded-full">
+                    <svg class="h-3.5 w-3.5 transition-transform duration-500 ease-out group-hover:rotate-[45deg] text-white" fill="none" viewBox="0 0 22 22"><path d="M18.1408 1.52731L4.47269 20.1408" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.68933 3.58789L18.14 1.52731L20.2006 14.978" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="pl-1 pr-0.5 transition-colors duration-300 text-[#0B0C0D] group-hover:text-white whitespace-nowrap">Start a project</span>
+                </span>
+              </a>
+
+              <a href="projects" class="inline-flex items-center gap-2 px-5 h-[46px] rounded-full border border-white/20 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/40 text-white text-[13.5px] font-bold transition-all">
+                <span>View client work</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+
+            <!-- In-Page Quick Navigation -->
+            <div class="pt-3 flex flex-wrap items-center gap-2">
+              <a href="#story" class="ab-anchor-pill px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-[12px] font-semibold text-white/75">Our story</a>
+              <a href="#why-choose" class="ab-anchor-pill px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-[12px] font-semibold text-white/75">Why Blackroc</a>
+              <a href="#team" class="ab-anchor-pill px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-[12px] font-semibold text-white/75">Meet the team</a>
+              <a href="#process" class="ab-anchor-pill px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-[12px] font-semibold text-white/75">Our process</a>
+              <a href="#technologies" class="ab-anchor-pill px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-[12px] font-semibold text-white/75">Tech stack</a>
+            </div>
+          </div>
+
+          <!-- Right Studio Visual Bento Card -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl bg-[#0D121F]/90 border border-white/15 p-3 sm:p-4 shadow-[0_30px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+              <div class="relative aspect-[16/11] w-full rounded-2xl overflow-hidden border border-white/10 bg-[#05070C]">
+                <img src="assets/images/website_dev_showcase.webp" alt="Blackroc Agency bespoke web architecture and digital studio craft" class="w-full h-full object-cover" loading="eager" decoding="async"/>
+                <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#07090F]/90 via-[#07090F]/20 to-transparent"></div>
+                <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#60A5FA]">Blackroc Studio UK</p>
+                    <p class="text-[14px] sm:text-[15px] font-bold text-white leading-snug">Strategy, UI Design &amp; Custom Engineering</p>
+                  </div>
+                  <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0058FF] text-white text-[11px] font-bold shadow-md">
+                    5.0★ Rated
+                  </span>
+                </div>
+              </div>
+
+              <!-- Compact Studio Telemetry Strip -->
+              <div class="mt-3 grid grid-cols-3 gap-2.5">
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-3 text-center">
+                  <p class="text-[18px] sm:text-[20px] font-extrabold text-white leading-none">100%</p>
+                  <p class="mt-1 text-[11px] font-medium text-white/60">Client Ownership</p>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-3 text-center">
+                  <p class="text-[18px] sm:text-[20px] font-extrabold text-white leading-none">24h</p>
+                  <p class="mt-1 text-[11px] font-medium text-white/60">UK Studio SLA</p>
+                </div>
+                <div class="rounded-xl bg-[#0058FF]/15 border border-[#0058FF]/35 px-3 py-3 text-center">
+                  <p class="text-[18px] sm:text-[20px] font-extrabold text-white leading-none">PR1</p>
+                  <p class="mt-1 text-[11px] font-medium text-[#93C5FD]">Preston HQ</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seamless Studio Capability Ticker -->
+        <div class="ab-ticker-wrap border-t border-white/10 pt-5 pb-1">
+          <div class="ab-ticker-track text-[12.5px] font-semibold text-white/65 tracking-wide">
+            <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span> Brand Strategy &amp; Identity</span>
+            <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span> Custom Website Architecture</span>
+            <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span> Shopify Plus &amp; WooCommerce</span>
+            <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span> Commercial Video &amp; Motion</span>
+            <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span> Local SEO &amp; Reputation Growth</span>
+            <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span> Preston, Lancashire PR1 4HR</span>
+            <!-- Duplicate Set for Infinite Scroll -->
+            <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span> Brand Strategy &amp; Identity</span>
+            <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span> Custom Website Architecture</span>
+            <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span> Shopify Plus &amp; WooCommerce</span>
+            <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span> Commercial Video &amp; Motion</span>
+            <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span> Local SEO &amp; Reputation Growth</span>
+            <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#0058FF]"></span> Preston, Lancashire PR1 4HR</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 01. OUR STORY SECTION (WHITE) -->
+  <!-- 02. EDITORIAL MANIFESTO & METRIC BENTO (WHITE) -->
   <section id="story" class="bg-white text-[#0B0C0D] py-16 sm:py-24 scroll-mt-24">
     <div class="site-full-grid">
       <div class="site-full-grid-inner">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          <div class="lg:col-span-6 space-y-5">
-            <p class="text-[12.5px] font-bold text-[#0058FF] tracking-[0.08em]">// Our story</p>
-            <h2 class="text-[30px] sm:text-[40px] font-bold tracking-[-0.02em] leading-[1.15] text-[#0B0C0D]">
-              Built in Preston to replace slow templates and disconnected agencies
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 items-start">
+          <!-- Left Sticky Narrative -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+            <p class="text-[12.5px] font-bold text-[#0058FF] tracking-[0.08em]">// 01 &bull; Our story</p>
+            <h2 class="text-[30px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.1] text-[#0B0C0D]">
+              Replacing disconnected templates with one accountable studio
             </h2>
-            <p class="text-[15.5px] text-gray-600 leading-relaxed">
-              Blackroc Agency started with a straightforward observation across Lancashire and the UK: ambitious trades, clinics, e-commerce retailers, and B2B firms were routinely paying three different suppliers for a logo, a website, and search marketing—yet finishing with mismatched assets and slow template pages that failed to convert visitors.
-            </p>
-            <p class="text-[15.5px] text-gray-600 leading-relaxed">
-              We unified brand strategy, conversion UI design, bespoke Shopify &amp; WordPress development, and local reputation SEO inside one accountable studio at <strong>13 Carr Street, Preston, PR1 4HR</strong>. Every pixel, line of semantic markup, and headline works toward one measurable outcome: turning first-time visitors into loyal commercial clients.
-            </p>
-            <div class="pt-2 flex flex-wrap items-center gap-4">
+            <div class="border-l-[3px] border-[#0058FF] pl-4 py-1 bg-[#F8FAFC] rounded-r-xl pr-4">
+              <p class="text-[14.5px] font-semibold text-[#0B0C0D] leading-relaxed">
+                &ldquo;Your visual identity, website conversion flow, and search presence belong together—engineered by people who care about measurable commercial growth.&rdquo;
+              </p>
+            </div>
+            <div class="pt-1 flex flex-wrap items-center gap-3.5">
               <a href="start-a-project" class="bk-pill-btn group relative inline-flex w-fit shrink-0 items-center overflow-hidden rounded-full py-0.5 pl-0.5 pr-5 font-bold transition-all duration-300 h-[44px] text-[13.5px] bg-white text-[#0B0C0D] shadow-sm hover:shadow-md border border-gray-300 hover:border-[#0058FF]">
                 <span aria-hidden="true" class="header-btn-bubble absolute left-0.5 top-0.5 bottom-0.5 rounded-full transition-[width] duration-500 ease-out group-hover:w-[calc(100%-0.25rem)] w-[38px] bg-[#0058FF]"></span>
                 <span class="relative z-10 flex items-center gap-2.5">
@@ -332,30 +527,72 @@
                   <span class="pl-1 pr-0.5 transition-colors duration-300 text-[#0B0C0D] group-hover:text-white whitespace-nowrap normal-case">Start your project</span>
                 </span>
               </a>
-              <a href="projects" class="inline-flex items-center px-5 py-2.5 rounded-full border border-gray-300 text-xs sm:text-sm font-bold text-[#0B0C0D] hover:border-[#0058FF] hover:text-[#0058FF] transition-colors">Explore case studies &rarr;</a>
+              <a href="reviews" class="inline-flex items-center px-5 h-[44px] rounded-full border border-gray-300 text-[13.5px] font-bold text-[#0B0C0D] hover:border-[#0058FF] hover:text-[#0058FF] transition-colors">Read client reviews &rarr;</a>
             </div>
           </div>
 
-          <div class="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-5">
-            <div class="rounded-2xl bg-[#F8FAFC] border border-gray-200 p-6 sm:p-7">
-              <p class="text-[36px] sm:text-[44px] font-bold text-[#0B0C0D] leading-none">5.0★</p>
-              <p class="mt-2.5 text-xs font-bold text-[#0058FF]">Client Satisfaction</p>
-              <p class="mt-1.5 text-[13.5px] text-gray-600 leading-relaxed">Proven delivery trusted across UK construction, health, retail &amp; B2B brands.</p>
+          <!-- Right Story Copy + Visual & Bento Grid -->
+          <div class="lg:col-span-7 space-y-8">
+            <div class="space-y-4 text-[15.5px] sm:text-[16px] text-gray-600 leading-relaxed">
+              <p>
+                Blackroc Agency was built in Preston after seeing the same costly pattern across the UK: ambitious construction trades, medical clinics, e-commerce brands, and B2B specialists paying three separate agencies for branding, web development, and SEO—only to end up with generic templates that failed to win trust or enquiries.
+              </p>
+              <p>
+                From <strong class="text-[#0B0C0D]">13 Carr Street, Preston, PR1 4HR</strong>, we brought every core discipline under one roof. Our strategists, designers, developers, and marketers work side by side so your typography, speed scores, ad creative, and Trustpilot/Google reputation pull in the exact same direction.
+              </p>
             </div>
-            <div class="rounded-2xl bg-[#F8FAFC] border border-gray-200 p-6 sm:p-7">
-              <p class="text-[36px] sm:text-[44px] font-bold text-[#0B0C0D] leading-none">100%</p>
-              <p class="mt-2.5 text-xs font-bold text-[#0058FF]">Full IP Ownership</p>
-              <p class="mt-1.5 text-[13.5px] text-gray-600 leading-relaxed">Zero lock-in—every client owns domains, source code, and master artwork.</p>
+
+            <!-- Brand Visual Card -->
+            <div class="relative rounded-3xl overflow-hidden border border-gray-200 bg-[#0B0D14] shadow-lg">
+              <div class="grid grid-cols-1 sm:grid-cols-12 items-center">
+                <div class="sm:col-span-7 p-6 sm:p-8 text-white space-y-2.5">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#0058FF]/20 text-[#60A5FA] text-[11px] font-bold">End-to-End Craft</span>
+                  <h3 class="text-[20px] sm:text-[22px] font-bold leading-snug">Identity Systems That Scale Across Digital &amp; Physical</h3>
+                  <p class="text-[13.5px] text-white/70 leading-relaxed">From custom wordmarks and colour systems to fast WebP websites and social campaigns, every asset launches cohesive from day one.</p>
+                </div>
+                <div class="sm:col-span-5 h-48 sm:h-full">
+                  <img src="assets/images/branding_showcase.webp" alt="Blackroc Agency brand system showcase" class="w-full h-full object-cover" loading="lazy" decoding="async"/>
+                </div>
+              </div>
             </div>
-            <div class="rounded-2xl bg-[#F8FAFC] border border-gray-200 p-6 sm:p-7">
-              <p class="text-[36px] sm:text-[44px] font-bold text-[#0B0C0D] leading-none">24h</p>
-              <p class="mt-2.5 text-xs font-bold text-[#0058FF]">UK Studio SLA</p>
-              <p class="mt-1.5 text-[13.5px] text-gray-600 leading-relaxed">Direct communication via phone, WhatsApp, and milestone design reviews.</p>
-            </div>
-            <div class="rounded-2xl bg-[#0B0D14] text-white border border-white/10 p-6 sm:p-7">
-              <p class="text-[30px] sm:text-[36px] font-bold text-white leading-none">Preston</p>
-              <p class="mt-2.5 text-xs font-bold text-[#0058FF]">PR1 4HR HQ</p>
-              <p class="mt-1.5 text-[13.5px] text-white/75 leading-relaxed">13 Carr Street, Preston, PR1 4HR, United Kingdom.</p>
+
+            <!-- 4 Metric Bento Tiles -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <div class="rounded-2xl bg-[#F8FAFC] border border-gray-200 p-6 sm:p-7 hover:border-[#0058FF]/40 transition-colors">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold text-[#0058FF]">Client Satisfaction</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#0058FF]/10 text-[#0058FF]">UK Verified</span>
+                </div>
+                <p class="text-[36px] sm:text-[44px] font-extrabold text-[#0B0C0D] leading-none">5.0★</p>
+                <p class="mt-2.5 text-[13.5px] text-gray-600 leading-relaxed">Proven delivery trusted across UK construction, health, e-commerce &amp; B2B firms.</p>
+              </div>
+
+              <div class="rounded-2xl bg-[#F8FAFC] border border-gray-200 p-6 sm:p-7 hover:border-[#0058FF]/40 transition-colors">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold text-[#0058FF]">Full IP Ownership</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#0058FF]/10 text-[#0058FF]">Zero Lock-In</span>
+                </div>
+                <p class="text-[36px] sm:text-[44px] font-extrabold text-[#0B0C0D] leading-none">100%</p>
+                <p class="mt-2.5 text-[13.5px] text-gray-600 leading-relaxed">Every client retains full ownership of domains, custom codebases, and master artwork.</p>
+              </div>
+
+              <div class="rounded-2xl bg-[#F8FAFC] border border-gray-200 p-6 sm:p-7 hover:border-[#0058FF]/40 transition-colors">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold text-[#0058FF]">Direct Studio SLA</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700">Preston Team</span>
+                </div>
+                <p class="text-[36px] sm:text-[44px] font-extrabold text-[#0B0C0D] leading-none">24h</p>
+                <p class="mt-2.5 text-[13.5px] text-gray-600 leading-relaxed">Direct access via UK phone, WhatsApp, email, and milestone staging reviews.</p>
+              </div>
+
+              <div class="rounded-2xl bg-[#0B0D14] text-white border border-white/10 p-6 sm:p-7">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold text-[#60A5FA]">PR1 4HR HQ</span>
+                  <span class="h-2 w-2 rounded-full bg-[#25D366]"></span>
+                </div>
+                <p class="text-[32px] sm:text-[38px] font-extrabold text-white leading-none">Preston</p>
+                <p class="mt-2.5 text-[13.5px] text-white/75 leading-relaxed">13 Carr Street, Preston, PR1 4HR — partnering with businesses across Lancashire &amp; the UK.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -363,60 +600,101 @@
     </div>
   </section>
 
-  <!-- 02. WHY CHOOSE BLACKROC (LIGHT SLATE) -->
+  <!-- 03. ARCHITECTURAL PILLARS / WHY CHOOSE BLACKROC (LIGHT SLATE) -->
   <section id="why-choose" class="bg-[#F8FAFC] text-[#0B0C0D] py-16 sm:py-24 border-y border-gray-200 scroll-mt-24">
     <div class="site-full-grid">
       <div class="site-full-grid-inner">
-        <div class="max-w-2xl mb-12">
-          <p class="text-[12.5px] font-bold text-[#0058FF] tracking-[0.08em] mb-2">// Why choose Blackroc</p>
-          <h2 class="text-[30px] sm:text-[40px] font-bold tracking-[-0.02em] leading-[1.15]">
-            Built around clarity, speed, and accountable UK delivery
-          </h2>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <p class="text-[12.5px] font-bold text-[#0058FF] tracking-[0.08em] mb-2">// 02 &bull; Why choose Blackroc</p>
+            <h2 class="text-[30px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.12] text-[#0B0C0D]">
+              Engineered for clarity, conversion &amp; long-term UK reliability
+            </h2>
+          </div>
+          <p class="text-[14.5px] text-gray-600 max-w-md leading-relaxed">
+            Six non-negotiable standards that guide every branding project, website build, and growth partnership we take on.
+          </p>
         </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="rounded-2xl bg-white border border-gray-200 p-7 shadow-sm">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0058FF]/10 text-[#0058FF] font-bold text-sm mb-5">01</span>
+          <div class="ab-pillar-card rounded-2xl bg-white border border-gray-200 p-7 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0058FF]/10 text-[#0058FF]">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="text-[28px] font-extrabold text-gray-200 select-none">01</span>
+            </div>
             <h3 class="text-[19px] font-bold text-[#0B0C0D] mb-2.5">Custom architecture, not recycled templates</h3>
-            <p class="text-[14.5px] text-gray-600 leading-relaxed">Every layout, service accordion, quote flow, and storefront is tailored cleanly to convert your exact UK audience without bloated script plugins.</p>
+            <p class="text-[14.5px] text-gray-600 leading-relaxed">Every layout, interactive workflow, and e-commerce storefront is purposefully designed around your customers without bloated plugin baggage.</p>
           </div>
-          <div class="rounded-2xl bg-white border border-gray-200 p-7 shadow-sm">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0058FF]/10 text-[#0058FF] font-bold text-sm mb-5">02</span>
-            <h3 class="text-[19px] font-bold text-[#0B0C0D] mb-2.5">SEO &amp; Core Web Vitals engineered upfront</h3>
-            <p class="text-[14.5px] text-gray-600 leading-relaxed">Clean semantic HTML hierarchy, structured Schema.org JSON-LD markup, fast mobile loading, and regional search signals ship from launch day one.</p>
+
+          <div class="ab-pillar-card rounded-2xl bg-white border border-gray-200 p-7 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0058FF]/10 text-[#0058FF]">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="text-[28px] font-extrabold text-gray-200 select-none">02</span>
+            </div>
+            <h3 class="text-[19px] font-bold text-[#0B0C0D] mb-2.5">SEO &amp; Core Web Vitals built in upfront</h3>
+            <p class="text-[14.5px] text-gray-600 leading-relaxed">Semantic HTML5 hierarchy, Schema.org JSON-LD markup, WebP image compression, and regional UK search signals ship from launch day.</p>
           </div>
-          <div class="rounded-2xl bg-white border border-gray-200 p-7 shadow-sm">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0058FF]/10 text-[#0058FF] font-bold text-sm mb-5">03</span>
+
+          <div class="ab-pillar-card rounded-2xl bg-white border border-gray-200 p-7 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0058FF]/10 text-[#0058FF]">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="text-[28px] font-extrabold text-gray-200 select-none">03</span>
+            </div>
             <h3 class="text-[19px] font-bold text-[#0B0C0D] mb-2.5">Brand, web &amp; marketing under one roof</h3>
-            <p class="text-[14.5px] text-gray-600 leading-relaxed">Your identity guidelines, website typography, ad creative, and Google review engine align seamlessly with zero translation loss between teams.</p>
+            <p class="text-[14.5px] text-gray-600 leading-relaxed">Your logo system, typography, commercial video, and Google review engine align tightly with zero miscommunication between vendors.</p>
           </div>
-          <div class="rounded-2xl bg-white border border-gray-200 p-7 shadow-sm">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0058FF]/10 text-[#0058FF] font-bold text-sm mb-5">04</span>
+
+          <div class="ab-pillar-card rounded-2xl bg-white border border-gray-200 p-7 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0058FF]/10 text-[#0058FF]">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="text-[28px] font-extrabold text-gray-200 select-none">04</span>
+            </div>
             <h3 class="text-[19px] font-bold text-[#0B0C0D] mb-2.5">Fixed transparent scope &amp; milestones</h3>
-            <p class="text-[14.5px] text-gray-600 leading-relaxed">Itemized proposals with clear timelines and staged sign-offs ensure you know every deliverable upfront—with zero surprise invoices.</p>
+            <p class="text-[14.5px] text-gray-600 leading-relaxed">Itemized proposals with clear timelines and staged staging previews ensure complete visibility upfront with zero hidden charges.</p>
           </div>
-          <div class="rounded-2xl bg-white border border-gray-200 p-7 shadow-sm">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0058FF]/10 text-[#0058FF] font-bold text-sm mb-5">05</span>
+
+          <div class="ab-pillar-card rounded-2xl bg-white border border-gray-200 p-7 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0058FF]/10 text-[#0058FF]">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="text-[28px] font-extrabold text-gray-200 select-none">05</span>
+            </div>
             <h3 class="text-[19px] font-bold text-[#0B0C0D] mb-2.5">100% client code &amp; asset ownership</h3>
-            <p class="text-[14.5px] text-gray-600 leading-relaxed">On project completion, complete ownership of source code, master branding artwork, domains, and hosting access belongs fully to your business.</p>
+            <p class="text-[14.5px] text-gray-600 leading-relaxed">Upon handover, every master design file, custom repository, domain, and hosting credential belongs outright to your business.</p>
           </div>
-          <div class="rounded-2xl bg-white border border-gray-200 p-7 shadow-sm">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0058FF]/10 text-[#0058FF] font-bold text-sm mb-5">06</span>
+
+          <div class="ab-pillar-card rounded-2xl bg-white border border-gray-200 p-7 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0058FF]/10 text-[#0058FF]">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="text-[28px] font-extrabold text-gray-200 select-none">06</span>
+            </div>
             <h3 class="text-[19px] font-bold text-[#0B0C0D] mb-2.5">Direct Preston team &amp; ongoing care</h3>
-            <p class="text-[14.5px] text-gray-600 leading-relaxed">Need quick updates, landing pages, hosting backups, or review campaigns? Call +44 7337 135036 or message our UK studio on WhatsApp directly.</p>
+            <p class="text-[14.5px] text-gray-600 leading-relaxed">Need quick updates, landing pages, hosting backups, or review campaigns? Call +44 7337 135036 or message our UK studio directly.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-    <!-- 03. OUR TEAM SECTION (6 STUDIO PORTRAITS MATCHING REFERENCE DESIGN) -->
+  <!-- 04. OUR TEAM SHOWCASE (6 STUDIO PORTRAITS — CRISP WHITE) -->
   <section id="team" class="bg-white text-[#0B0C0D] py-16 sm:py-24 scroll-mt-24">
     <div class="site-full-grid">
       <div class="site-full-grid-inner">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div class="max-w-2xl">
-            <p class="text-[12.5px] font-bold text-[#0058FF] tracking-[0.08em] mb-2">// Our team</p>
-            <h2 class="text-[30px] sm:text-[40px] font-bold tracking-[-0.02em] leading-[1.15] text-[#0B0C0D]">
+            <p class="text-[12.5px] font-bold text-[#0058FF] tracking-[0.08em] mb-2">// 03 &bull; Our team</p>
+            <h2 class="text-[30px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.12] text-[#0B0C0D]">
               Meet the Preston leadership &amp; specialist team
             </h2>
             <p class="mt-3 text-[15px] text-gray-600 leading-relaxed">
@@ -427,7 +705,6 @@
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 xl:gap-5">
-          
           <article class="group rounded-2xl bg-white border border-gray-200/90 shadow-[0_12px_32px_rgba(15,23,42,0.06)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.14)] hover:border-[#0058FF]/45 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
             <div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#0044CC]">
               <img src="assets/images/Our-teams/muhammad-anees.webp" alt="Muhammad Anees — Development Lead at Blackroc Agency" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async"/>
@@ -440,6 +717,7 @@
               <span aria-hidden="true" class="mt-3.5 block w-8 h-[2.5px] rounded-full bg-[#0058FF]"></span>
             </div>
           </article>
+
           <article class="group rounded-2xl bg-white border border-gray-200/90 shadow-[0_12px_32px_rgba(15,23,42,0.06)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.14)] hover:border-[#0058FF]/45 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
             <div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#0044CC]">
               <img src="assets/images/Our-teams/sami-sattar.webp" alt="Sami Sattar — CEO at Blackroc Agency" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async"/>
@@ -452,6 +730,7 @@
               <span aria-hidden="true" class="mt-3.5 block w-8 h-[2.5px] rounded-full bg-[#0058FF]"></span>
             </div>
           </article>
+
           <article class="group rounded-2xl bg-white border border-gray-200/90 shadow-[0_12px_32px_rgba(15,23,42,0.06)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.14)] hover:border-[#0058FF]/45 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
             <div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#0044CC]">
               <img src="assets/images/Our-teams/abdul-wahab.webp" alt="Abdul Wahab — Project Manager at Blackroc Agency" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async"/>
@@ -464,6 +743,7 @@
               <span aria-hidden="true" class="mt-3.5 block w-8 h-[2.5px] rounded-full bg-[#0058FF]"></span>
             </div>
           </article>
+
           <article class="group rounded-2xl bg-white border border-gray-200/90 shadow-[0_12px_32px_rgba(15,23,42,0.06)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.14)] hover:border-[#0058FF]/45 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
             <div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#0044CC]">
               <img src="assets/images/Our-teams/emily-carter.webp" alt="Emily Carter — Marketing Manager at Blackroc Agency" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async"/>
@@ -476,6 +756,7 @@
               <span aria-hidden="true" class="mt-3.5 block w-8 h-[2.5px] rounded-full bg-[#0058FF]"></span>
             </div>
           </article>
+
           <article class="group rounded-2xl bg-white border border-gray-200/90 shadow-[0_12px_32px_rgba(15,23,42,0.06)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.14)] hover:border-[#0058FF]/45 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
             <div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#0044CC]">
               <img src="assets/images/Our-teams/olivia-bennett.webp" alt="Olivia Bennett — Customer Relations Manager at Blackroc Agency" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async"/>
@@ -488,6 +769,7 @@
               <span aria-hidden="true" class="mt-3.5 block w-8 h-[2.5px] rounded-full bg-[#0058FF]"></span>
             </div>
           </article>
+
           <article class="group rounded-2xl bg-white border border-gray-200/90 shadow-[0_12px_32px_rgba(15,23,42,0.06)] hover:shadow-[0_22px_48px_rgba(0,88,255,0.14)] hover:border-[#0058FF]/45 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5">
             <div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#0044CC]">
               <img src="assets/images/Our-teams/john-matthews.webp" alt="John Matthews — Technical Manager at Blackroc Agency" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async"/>
@@ -505,140 +787,203 @@
     </div>
   </section>
 
-  <!-- 04. OUR PROCESS SECTION (DARK ARCHITECTURAL CONTRAST) -->
-  <section id="process" class="bg-[#07090F] text-white py-16 sm:py-24 border-y border-white/10 scroll-mt-24">
-    <div class="site-full-grid">
+  <!-- 05. CONNECTED DELIVERY PIPELINE (DARK OBSIDIAN CONTRAST) -->
+  <section id="process" class="relative bg-[#07090F] text-white py-16 sm:py-24 border-y border-white/10 overflow-hidden scroll-mt-24">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 80% 20%, rgba(0, 88, 255, 0.14) 0%, transparent 55%);"></div>
+    <div class="site-full-grid relative z-10">
       <div class="site-full-grid-inner">
-        <div class="max-w-2xl mb-12">
-          <p class="text-[12.5px] font-bold text-[#0058FF] tracking-[0.08em] mb-2">// Our process</p>
-          <h2 class="text-[30px] sm:text-[40px] font-bold tracking-[-0.02em] leading-[1.15]">
-            Clear step-by-step execution from day one to launch
-          </h2>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div class="max-w-2xl">
+            <p class="text-[12.5px] font-bold text-[#60A5FA] tracking-[0.08em] mb-2">// 04 &bull; Our process</p>
+            <h2 class="text-[30px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.12]">
+              Disciplined execution from audit to launch
+            </h2>
+          </div>
+          <p class="text-[14.5px] text-white/70 max-w-md leading-relaxed">
+            Every engagement follows a clear, milestone-driven sprint structure with live staging previews and zero guesswork.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="rounded-2xl bg-[#0D1018] border border-white/10 p-7 relative">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-bold text-[#0058FF]">Step 01</span>
-              <span class="h-2.5 w-2.5 rounded-full bg-[#0058FF]"></span>
+        <div class="relative">
+          <div aria-hidden="true" class="hidden lg:block absolute top-11 left-[12%] right-[12%] h-px bg-gradient-to-r from-[#0058FF]/20 via-[#0058FF]/70 to-[#25D366]/60 pointer-events-none"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+            <div class="ab-process-card rounded-2xl bg-[#0D1018] border border-white/10 p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0058FF] text-white font-extrabold text-sm shadow-[0_0_18px_rgba(0,88,255,0.5)]">01</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#60A5FA]">Phase One</span>
+                </div>
+                <h3 class="text-[19px] font-bold text-white mb-2.5">Discovery &amp; Audit</h3>
+                <p class="text-[14px] text-white/70 leading-relaxed">We audit your existing site, target UK regions, commercial competitors, and conversion leaks, locking in scope and timelines upfront.</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-[11px] font-semibold text-white/80">Competitor Audit</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-[11px] font-semibold text-white/80">Goal Mapping</span>
+              </div>
             </div>
-            <h3 class="text-[19px] font-bold text-white mb-2.5">Discovery &amp; Audit</h3>
-            <p class="text-[14px] text-white/70 leading-relaxed">We audit your existing site, target UK regions, commercial competitors, and conversion leaks, aligning scope and timelines upfront.</p>
-          </div>
 
-          <div class="rounded-2xl bg-[#0D1018] border border-white/10 p-7 relative">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-bold text-[#0058FF]">Step 02</span>
-              <span class="h-2.5 w-2.5 rounded-full bg-[#0058FF]"></span>
+            <div class="ab-process-card rounded-2xl bg-[#0D1018] border border-white/10 p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0D1A36] border border-[#0058FF] text-[#60A5FA] font-extrabold text-sm">02</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#60A5FA]">Phase Two</span>
+                </div>
+                <h3 class="text-[19px] font-bold text-white mb-2.5">Strategy &amp; Wireframing</h3>
+                <p class="text-[14px] text-white/70 leading-relaxed">Information architecture, high-intent page hierarchies, persuasive SEO copy, and guided quote journeys before UI visual polish begins.</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-[11px] font-semibold text-white/80">UX Flows</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-[11px] font-semibold text-white/80">Copy Architecture</span>
+              </div>
             </div>
-            <h3 class="text-[19px] font-bold text-white mb-2.5">Strategy &amp; Wireframing</h3>
-            <p class="text-[14px] text-white/70 leading-relaxed">Information architecture, high-intent page hierarchies, persuasive SEO messaging, and guided enquiry journeys before visual design locks in.</p>
-          </div>
 
-          <div class="rounded-2xl bg-[#0D1018] border border-white/10 p-7 relative">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-bold text-[#0058FF]">Step 03</span>
-              <span class="h-2.5 w-2.5 rounded-full bg-[#0058FF]"></span>
+            <div class="ab-process-card rounded-2xl bg-[#0D1018] border border-white/10 p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0D1A36] border border-[#0058FF] text-[#60A5FA] font-extrabold text-sm">03</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#60A5FA]">Phase Three</span>
+                </div>
+                <h3 class="text-[19px] font-bold text-white mb-2.5">Design &amp; Engineering</h3>
+                <p class="text-[14px] text-white/70 leading-relaxed">Bespoke identity creation, Figma UI design, clean custom code / Shopify / WordPress development, and Schema/OG tag integration.</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-[11px] font-semibold text-white/80">Figma + GSAP</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-[11px] font-semibold text-white/80">Clean Code</span>
+              </div>
             </div>
-            <h3 class="text-[19px] font-bold text-white mb-2.5">Design &amp; Engineering</h3>
-            <p class="text-[14px] text-white/70 leading-relaxed">Bespoke identity creation, interactive UI prototypes, custom code / Shopify / WordPress development, and Schema/OG tag integration.</p>
-          </div>
 
-          <div class="rounded-2xl bg-[#0B0D14] text-white border border-white/10 p-7 relative">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-bold text-[#0058FF]">Step 04</span>
-              <span class="h-2.5 w-2.5 rounded-full bg-[#25D366]"></span>
+            <div class="ab-process-card rounded-2xl bg-[#0D1018] border border-white/10 p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366]/15 border border-[#25D366] text-[#25D366] font-extrabold text-sm">04</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#25D366]">Phase Four</span>
+                </div>
+                <h3 class="text-[19px] font-bold text-white mb-2.5">QA, Launch &amp; Growth</h3>
+                <p class="text-[14px] text-white/75 leading-relaxed">Full 375px–1440px viewport QA, Hostinger &amp; Cloudflare hardening, zero-downtime go-live, and ongoing SEO &amp; Google review campaigns.</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-[11px] font-semibold text-white/80">Speed QA</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-[11px] font-semibold text-white/80">Review Growth</span>
+              </div>
             </div>
-            <h3 class="text-[19px] font-bold text-white mb-2.5">QA, Launch &amp; Growth</h3>
-            <p class="text-[14px] text-white/75 leading-relaxed">Full 375px–1440px viewport QA, zero-downtime deployment, managed UK hosting, and ongoing SEO &amp; Google review expansion.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 05. TECHNOLOGIES WE USE SECTION (LIGHT SLATE) -->
-  <section id="technologies" class="bg-[#F8FAFC] text-[#0B0C0D] py-16 sm:py-24 border-b border-gray-200 scroll-mt-24">
+  <!-- 06. MODERN TECH STACK & AGENCY STANDARDS (WHITE) -->
+  <section id="technologies" class="bg-white text-[#0B0C0D] py-16 sm:py-24 scroll-mt-24">
     <div class="site-full-grid">
       <div class="site-full-grid-inner">
-        <div class="max-w-2xl mb-12">
-          <p class="text-[12.5px] font-bold text-[#0058FF] tracking-[0.08em] mb-2">// Technologies we use</p>
-          <h2 class="text-[30px] sm:text-[40px] font-bold tracking-[-0.02em] leading-[1.15]">
-            Modern, reliable tools chosen for speed, security &amp; longevity
-          </h2>
-          <p class="mt-3 text-[15px] text-gray-600 leading-relaxed">
-            We avoid fragile bloated stacks in favour of battle-tested frontend technologies, trusted UK commerce platforms, and enterprise cloud tooling.
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <p class="text-[12.5px] font-bold text-[#0058FF] tracking-[0.08em] mb-2">// 05 &bull; Technologies we use</p>
+            <h2 class="text-[30px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.12]">
+              Built on fast, future-proof digital infrastructure
+            </h2>
+          </div>
+          <p class="text-[14.5px] text-gray-600 max-w-md leading-relaxed">
+            We replace heavy bloated plugins with battle-tested frontend engineering, scalable UK commerce platforms, and enterprise security.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="rounded-2xl bg-white border border-gray-200 p-7">
-            <p class="text-xs font-bold text-[#0058FF] mb-2">01. Frontend &amp; Code</p>
+          <div class="rounded-2xl bg-[#F8FAFC] border border-gray-200 p-7 sm:p-8 hover:border-[#0058FF]/40 transition-colors">
+            <p class="text-xs font-bold text-[#0058FF] mb-2">01. Frontend &amp; Motion</p>
             <h3 class="text-[20px] font-bold text-[#0B0C0D] mb-4">Custom Web Engineering</h3>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">HTML5 Semantic Markup</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">CSS3 &amp; Tailwind CSS</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">Modern ES6+ JavaScript</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">Responsive WebP &amp; MP4</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">GitHub Pages / CI</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">HTML5 Semantic Markup</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">Tailwind CSS &amp; CSS3</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">Modern ES6+ JavaScript</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">GSAP 3 + ScrollTrigger</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">WebP &amp; MP4 Delivery</span>
             </div>
           </div>
 
-          <div class="rounded-2xl bg-white border border-gray-200 p-7">
+          <div class="rounded-2xl bg-[#F8FAFC] border border-gray-200 p-7 sm:p-8 hover:border-[#0058FF]/40 transition-colors">
             <p class="text-xs font-bold text-[#0058FF] mb-2">02. CMS &amp; E-Commerce</p>
             <h3 class="text-[20px] font-bold text-[#0B0C0D] mb-4">Scalable Business Platforms</h3>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">Shopify &amp; Shopify Plus</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">WordPress Custom Themes</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">WooCommerce</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">Stripe &amp; Express Pay</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">WhatsApp &amp; CRM Hooks</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">Shopify &amp; Shopify Plus</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">WordPress Custom Themes</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">WooCommerce</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">Stripe &amp; Express Pay</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">WhatsApp &amp; CRM Hooks</span>
             </div>
           </div>
 
-          <div class="rounded-2xl bg-white border border-gray-200 p-7">
+          <div class="rounded-2xl bg-[#F8FAFC] border border-gray-200 p-7 sm:p-8 hover:border-[#0058FF]/40 transition-colors">
             <p class="text-xs font-bold text-[#0058FF] mb-2">03. Design, SEO &amp; Cloud</p>
             <h3 class="text-[20px] font-bold text-[#0B0C0D] mb-4">Design &amp; Search Infrastructure</h3>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">Figma Design Systems</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">Adobe Creative Cloud</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">JSON-LD Schema.org</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">Google Search Console</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-gray-200 text-xs font-bold text-[#0B0C0D]">Cloudflare CDN &amp; SSL</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">Figma Design Systems</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">Adobe Creative Cloud</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">JSON-LD Schema.org</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">Hostinger Security Rules</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-[#0B0C0D] shadow-2xs">Cloudflare CDN &amp; SSL</span>
             </div>
           </div>
+        </div>
+
+        <!-- Compact Production Benchmarks Strip -->
+        <div class="mt-8 rounded-2xl border border-gray-200 bg-[#F8FAFC] px-6 py-4 flex flex-wrap items-center justify-between gap-4 text-[13px] font-semibold text-gray-700">
+          <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-[#0058FF]"></span> WebP Next-Gen Asset Compression</span>
+          <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-[#0058FF]"></span> Clean Extensionless SEO Routing</span>
+          <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-[#0058FF]"></span> CSP + HSTS Security Headers</span>
+          <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-[#25D366]"></span> UK Support 9AM – 6PM GMT</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 06. STUDIO TIME, PRESTON HOURS & CTA (WHITE) -->
-  <section id="timeline" class="bg-white text-[#0B0C0D] py-16 sm:py-24 scroll-mt-24">
+  <!-- 07. PRESTON STUDIO HEADQUARTERS & LAUNCH BANNER (SLATE SURFACE + DARK CARD) -->
+  <section id="timeline" class="bg-[#F8FAFC] text-[#0B0C0D] py-16 sm:py-24 border-t border-gray-200 scroll-mt-24">
     <div class="site-full-grid">
       <div class="site-full-grid-inner">
-        <div class="rounded-3xl bg-[#0B0D14] text-white p-8 sm:p-12 border border-white/10 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div class="lg:col-span-7 space-y-4">
-            <p class="text-xs font-bold text-[#0058FF]">// Studio hours &amp; direct UK contact</p>
-            <h2 class="text-[28px] sm:text-[36px] font-bold leading-tight">Ready to partner with our Preston team?</h2>
-            <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed max-w-xl">
-              Visit or call our UK studio Monday–Friday, 9:00 AM – 6:00 PM GMT at <strong>13 Carr Street, Preston, PR1 4HR, United Kingdom</strong>, or launch our 5-step quote wizard anytime.
-            </p>
-            <div class="pt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-white/90">
-              <a href="tel:+447337135036" class="hover:text-[#0058FF] transition-colors">Phone: +44 7337 135036</a>
-              <a href="mailto:info@blackrocagency.co.uk" class="hover:text-[#0058FF] transition-colors">Email: info@blackrocagency.co.uk</a>
+        <div class="relative overflow-hidden rounded-3xl bg-[#07090F] text-white p-8 sm:p-12 lg:p-14 border border-white/10 shadow-2xl">
+          <img aria-hidden="true" src="assets/images/cta-bg.webp" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-screen" loading="lazy" decoding="async"/>
+          <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 85% 20%, rgba(0, 88, 255, 0.3) 0%, transparent 60%);"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <p class="text-xs font-bold text-[#60A5FA] tracking-[0.08em]">// Studio HQ &amp; direct UK contact</p>
+              <h2 class="text-[28px] sm:text-[38px] font-extrabold leading-[1.15]">
+                Ready to build something extraordinary with our Preston team?
+              </h2>
+              <p class="text-[14.5px] sm:text-[15.5px] text-white/75 leading-relaxed max-w-xl">
+                Visit or call our UK studio Monday–Friday, 9:00 AM – 6:00 PM GMT at <strong class="text-white">13 Carr Street, Preston, PR1 4HR, United Kingdom</strong>, or launch our guided 5-step estimate tool anytime.
+              </p>
+              <div class="pt-1 flex flex-wrap gap-3 text-[13.5px] font-bold">
+                <a href="tel:+447337135036" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] border border-white/15 text-white hover:border-[#0058FF] transition-colors">
+                  Phone: +44 7337 135036
+                </a>
+                <a href="mailto:info@blackrocagency.co.uk" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] border border-white/15 text-white hover:border-[#0058FF] transition-colors">
+                  info@blackrocagency.co.uk
+                </a>
+              </div>
             </div>
-          </div>
-          <div class="lg:col-span-5 flex flex-wrap lg:justify-end gap-4">
-            <a href="start-a-project" class="bk-pill-btn group relative inline-flex w-fit shrink-0 items-center overflow-hidden rounded-full py-0.5 pl-0.5 pr-5 font-bold transition-all duration-300 h-[44px] text-[13.5px] bg-white text-[#0B0C0D] shadow-md">
-              <span aria-hidden="true" class="header-btn-bubble absolute left-0.5 top-0.5 bottom-0.5 rounded-full transition-[width] duration-500 ease-out group-hover:w-[calc(100%-0.25rem)] w-[38px] bg-[#0058FF]"></span>
-              <span class="relative z-10 flex items-center gap-2.5">
-                <span class="flex shrink-0 items-center justify-center h-[38px] w-[38px] rounded-full">
-                  <svg class="h-3.5 w-3.5 transition-transform duration-500 ease-out group-hover:rotate-[45deg] text-white" fill="none" viewBox="0 0 22 22"><path d="M18.1408 1.52731L4.47269 20.1408" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.68933 3.58789L18.14 1.52731L20.2006 14.978" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-                </span>
-                <span class="pl-1 pr-0.5 transition-colors duration-300 text-[#0B0C0D] group-hover:text-white whitespace-nowrap normal-case">Start a project</span>
-              </span>
-            </a>
-            <a href="contact" class="px-5 py-2.5 rounded-full border border-white/25 text-white text-xs sm:text-sm font-bold hover:border-white transition-colors inline-flex items-center">Contact studio</a>
+
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/15 p-6 sm:p-7 space-y-5">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-[#60A5FA]">Fast Proposal &amp; Discovery</p>
+                  <p class="mt-1 text-[17px] font-bold text-white">Launch your tailored project brief in 2 minutes</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3.5">
+                  <a href="start-a-project" class="bk-pill-btn group relative inline-flex w-fit shrink-0 items-center overflow-hidden rounded-full py-0.5 pl-0.5 pr-5 font-bold transition-all duration-300 h-[44px] text-[13.5px] bg-white text-[#0B0C0D] shadow-md">
+                    <span aria-hidden="true" class="header-btn-bubble absolute left-0.5 top-0.5 bottom-0.5 rounded-full transition-[width] duration-500 ease-out group-hover:w-[calc(100%-0.25rem)] w-[38px] bg-[#0058FF]"></span>
+                    <span class="relative z-10 flex items-center gap-2.5">
+                      <span class="flex shrink-0 items-center justify-center h-[38px] w-[38px] rounded-full">
+                        <svg class="h-3.5 w-3.5 transition-transform duration-500 ease-out group-hover:rotate-[45deg] text-white" fill="none" viewBox="0 0 22 22"><path d="M18.1408 1.52731L4.47269 20.1408" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.68933 3.58789L18.14 1.52731L20.2006 14.978" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                      </span>
+                      <span class="pl-1 pr-0.5 transition-colors duration-300 text-[#0B0C0D] group-hover:text-white whitespace-nowrap normal-case">Start a project</span>
+                    </span>
+                  </a>
+                  <a href="contact" class="px-5 h-[44px] rounded-full border border-white/25 text-white text-xs sm:text-sm font-bold hover:border-white hover:bg-white/10 transition-colors inline-flex items-center">Contact studio</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
