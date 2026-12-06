@@ -458,7 +458,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // --------------------------------------------------------------------------
   // 9. FOOTER RESPONSIVE ACCORDIONS (Desktop Open, Mobile Collapsed Initially)
   // --------------------------------------------------------------------------
-  const footerAccs = Array.from(document.querySelectorAll("footer#devsinc-footer .footer-acc"));
+  const footerAccs = Array.from(document.querySelectorAll("footer#blackroc-footer .footer-acc"));
   let lastIsDesktop = null;
 
   function syncFooterAccordions() {
@@ -1855,7 +1855,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // 16l. Signature Footer Column Cascade + Brand Logo Reveal
-    const footerEl = document.getElementById("devsinc-footer");
+    const footerEl = document.getElementById("blackroc-footer");
     if (footerEl) {
       const fCols = footerEl.querySelectorAll(".footer-col");
       if (fCols.length) {

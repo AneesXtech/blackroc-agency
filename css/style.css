@@ -79,13 +79,13 @@ select {
 }
 
 /* --------------------------------------------------------------------------
-   CUBIX HERO & CAPABILITIES SYSTEM
+   BLACKROC HERO & CAPABILITIES SYSTEM
    -------------------------------------------------------------------------- */
 /* ==========================================================================
-   CUBIX HERO SECTION SPECIFICATION
+   BLACKROC HERO SECTION SPECIFICATION
    Bottom-anchored headline, dual-column lead & action, trust client strip
    ========================================================================== */
-.bk-hero-cubix {
+.bk-hero-studio {
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
@@ -99,12 +99,12 @@ select {
 }
 
 @media (min-width: 1024px) {
-  .bk-hero-cubix {
+  .bk-hero-studio {
     padding-bottom: 72px;
   }
 }
 
-.bk-hero-cubix__bg {
+.bk-hero-studio__bg {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -112,14 +112,14 @@ select {
   overflow: hidden;
 }
 
-.bk-hero-cubix__glow {
+.bk-hero-studio__glow {
   position: absolute;
   border-radius: 50%;
   filter: blur(140px);
   pointer-events: none;
 }
 
-.bk-hero-cubix__glow--1 {
+.bk-hero-studio__glow--1 {
   width: 600px;
   height: 600px;
   top: -150px;
@@ -127,7 +127,7 @@ select {
   background: radial-gradient(circle, rgba(43, 63, 224, 0.45) 0%, rgba(43, 63, 224, 0) 70%);
 }
 
-.bk-hero-cubix__glow--2 {
+.bk-hero-studio__glow--2 {
   width: 500px;
   height: 500px;
   bottom: 10%;
@@ -135,7 +135,7 @@ select {
   background: radial-gradient(circle, rgba(0, 240, 255, 0.25) 0%, rgba(0, 240, 255, 0) 70%);
 }
 
-.bk-hero-cubix__grid {
+.bk-hero-studio__grid {
   position: absolute;
   inset: 0;
   background-image:
@@ -145,25 +145,25 @@ select {
   opacity: 0.7;
 }
 
-.bk-hero-cubix__vignette {
+.bk-hero-studio__vignette {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at center, transparent 30%, var(--bk-bg) 95%);
 }
 
-.bk-hero-cubix__container {
+.bk-hero-studio__container {
   position: relative;
   z-index: 10;
   width: 100%;
 }
 
-.bk-hero-cubix__inner {
+.bk-hero-studio__inner {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
 
-.bk-hero-cubix__title {
+.bk-hero-studio__title {
   font-family: var(--bk-font-heading);
   font-size: clamp(34px, 5.2vw, 68px);
   font-weight: 800;
@@ -174,14 +174,14 @@ select {
   max-width: 1100px;
 }
 
-.bk-hero-cubix__divider {
+.bk-hero-studio__divider {
   width: 100%;
   height: 1px;
   background: rgba(255, 255, 255, 0.15);
   margin-bottom: 32px;
 }
 
-.bk-hero-cubix__bottom-grid {
+.bk-hero-studio__bottom-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 36px;
@@ -189,19 +189,19 @@ select {
 }
 
 @media (min-width: 992px) {
-  .bk-hero-cubix__bottom-grid {
+  .bk-hero-studio__bottom-grid {
     grid-template-columns: 1.15fr 0.85fr;
     gap: 48px;
   }
 }
 
-.bk-hero-cubix__bottom-left {
+.bk-hero-studio__bottom-left {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-.bk-hero-cubix__lead {
+.bk-hero-studio__lead {
   font-size: 16px;
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.75);
@@ -209,14 +209,14 @@ select {
   margin: 0;
 }
 
-.bk-hero-cubix__cta-row {
+.bk-hero-studio__cta-row {
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
-/* Cubix Signature Pill Button */
-.bk-cubix-btn {
+/* Blackroc Signature Pill Button */
+.bk-studio-btn {
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -232,14 +232,14 @@ select {
   box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
 }
 
-.bk-cubix-btn:hover {
+.bk-studio-btn:hover {
   background: #f0f3ff;
   transform: translateY(-2px);
   box-shadow: 0 8px 28px rgba(0, 240, 255, 0.35);
   color: var(--bk-blue);
 }
 
-.bk-cubix-btn__circle {
+.bk-studio-btn__circle {
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -251,39 +251,39 @@ select {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
 }
 
-.bk-cubix-btn:hover .bk-cubix-btn__circle {
+.bk-studio-btn:hover .bk-studio-btn__circle {
   transform: rotate(45deg);
   background: var(--bk-blue);
 }
 
-.bk-cubix-btn--dark {
+.bk-studio-btn--dark {
   background: var(--bk-blue);
   color: #ffffff;
 }
 
-.bk-cubix-btn--dark .bk-cubix-btn__circle {
+.bk-studio-btn--dark .bk-studio-btn__circle {
   background: #ffffff;
   color: var(--bk-blue);
 }
 
-.bk-cubix-btn--dark:hover {
+.bk-studio-btn--dark:hover {
   background: var(--bk-blue-hover);
   color: #ffffff;
 }
 
-.bk-cubix-btn--dark:hover .bk-cubix-btn__circle {
+.bk-studio-btn--dark:hover .bk-studio-btn__circle {
   background: #ffffff;
   color: var(--bk-blue);
 }
 
-/* Cubix Right Column: Trust Logos */
-.bk-hero-cubix__bottom-right {
+/* Blackroc Right Column: Trust Logos */
+.bk-hero-studio__bottom-right {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.bk-hero-cubix__trust-label {
+.bk-hero-studio__trust-label {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -291,7 +291,7 @@ select {
   color: rgba(255, 255, 255, 0.45);
 }
 
-.bk-hero-cubix__trust-logos {
+.bk-hero-studio__trust-logos {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -317,7 +317,7 @@ select {
 }
 
 /* ==========================================================================
-   SECTION 2: FULL-STACK CAPABILITY, UNDER ONE ROOF (CUBIX STYLE)
+   SECTION 2: FULL-STACK CAPABILITY, UNDER ONE ROOF (BLACKROC STYLE)
    ========================================================================== */
 .bk-cap-section {
   background: var(--bk-bg);
@@ -701,7 +701,7 @@ select {
 }
 
 /* Learn more button */
-.bk-cubix-learn-btn {
+.bk-studio-learn-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -713,7 +713,7 @@ select {
   transition: all 0.2s ease;
 }
 
-.bk-cubix-learn-btn__circle {
+.bk-studio-learn-btn__circle {
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -725,11 +725,11 @@ select {
   transition: all 0.2s ease;
 }
 
-.bk-cubix-learn-btn:hover {
+.bk-studio-learn-btn:hover {
   color: #ffffff;
 }
 
-.bk-cubix-learn-btn:hover .bk-cubix-learn-btn__circle {
+.bk-studio-learn-btn:hover .bk-studio-learn-btn__circle {
   background: var(--bk-blue);
   border-color: var(--bk-blue);
   color: #ffffff;
@@ -1312,9 +1312,9 @@ select {
 }
 
 /* --------------------------------------------------------------------------
-   09. USER REQUESTED DEVSINC FOOTER MOBILE ACCORDION & LAYOUT
+   09. USER REQUESTED BLACKROC FOOTER MOBILE ACCORDION & LAYOUT
    -------------------------------------------------------------------------- */
-footer#devsinc-footer .grid.grid-cols-1.sm\:grid-cols-2.md\:grid-cols-3.lg\:grid-cols-5.gap-x-8.gap-y-8.border-b.border-white\/10.pb-12 {
+footer#blackroc-footer .grid.grid-cols-1.sm\:grid-cols-2.md\:grid-cols-3.lg\:grid-cols-5.gap-x-8.gap-y-8.border-b.border-white\/10.pb-12 {
   gap: 20px;
   padding-bottom: 21px;
 }
@@ -1867,7 +1867,7 @@ summary.footer-acc-head.flex.items-center.justify-between.cursor-pointer.list-no
 }
 
 /* User-Requested Footer Grid & Mobile Accordion Rules */
-footer#devsinc-footer .grid.grid-cols-1.sm\:grid-cols-2.md\:grid-cols-3.lg\:grid-cols-5.gap-x-8.gap-y-8.border-b.border-white\/10.pb-12 {
+footer#blackroc-footer .grid.grid-cols-1.sm\:grid-cols-2.md\:grid-cols-3.lg\:grid-cols-5.gap-x-8.gap-y-8.border-b.border-white\/10.pb-12 {
   gap: 20px;
   padding-bottom: 21px;
 }
@@ -1877,12 +1877,12 @@ footer#devsinc-footer .grid.grid-cols-1.sm\:grid-cols-2.md\:grid-cols-3.lg\:grid
     border-bottom: 1px solid #80808091;
   }
 
-  footer#devsinc-footer .footer-acc[open] summary.footer-acc-head {
+  footer#blackroc-footer .footer-acc[open] summary.footer-acc-head {
     color: #0058FF !important;
     border-bottom-color: rgba(0, 88, 255, 0.45) !important;
   }
 
-  footer#devsinc-footer .footer-acc[open] .footer-acc-chev {
+  footer#blackroc-footer .footer-acc[open] .footer-acc-chev {
     color: #0058FF !important;
   }
 }
@@ -1925,7 +1925,7 @@ button,
 /* === FOOTER BORDER COMPACTNESS, STICKY UNLOCK, REVIEW POLISH === */
 /* Shorter, subtle column underline on Desktop Footer & wider column/link spacing */
 @media (min-width: 1024px) {
-  footer#devsinc-footer .footer-acc-head {
+  footer#blackroc-footer .footer-acc-head {
     position: relative;
     display: inline-flex;
     padding-bottom: 10px !important;
@@ -1933,7 +1933,7 @@ button,
     border-bottom: none !important;
   }
 
-  footer#devsinc-footer .footer-acc-head::after {
+  footer#blackroc-footer .footer-acc-head::after {
     content: "";
     position: absolute;
     left: 0;
@@ -1945,12 +1945,12 @@ button,
     transition: width 0.3s ease, background-color 0.3s ease;
   }
 
-  footer#devsinc-footer .footer-col:hover .footer-acc-head::after {
+  footer#blackroc-footer .footer-col:hover .footer-acc-head::after {
     width: 52px;
     background: #0058FF;
   }
 
-  footer#devsinc-footer .footer-acc-body {
+  footer#blackroc-footer .footer-acc-body {
     margin-top: 16px !important;
     gap: 11px !important;
   }
@@ -1958,7 +1958,7 @@ button,
 
 /* Keep mobile footer rules exact */
 @media (max-width: 1023px) {
-  footer#devsinc-footer .footer-cols-grid {
+  footer#blackroc-footer .footer-cols-grid {
     gap: 20px;
     padding-bottom: 21px;
   }
